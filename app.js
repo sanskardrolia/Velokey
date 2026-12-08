@@ -1,0 +1,324 @@
+(() => {
+  const PROFILES = {
+    blue: {
+      label: "Cherry MX Blue",
+      variations: 5,
+      specials: ["space", "enter", "backspace", "tab", "escape", "modifier", "arrow"],
+    },
+    red: {
+      label: "Cherry MX Red",
+      variations: 5,
+      specials: ["space", "enter", "backspace", "tab", "escape", "modifier", "arrow"],
+    },
+    brown: {
+      label: "Cherry MX Brown",
+      variations: 5,
+      specials: ["space", "enter", "backspace", "tab", "escape", "modifier", "arrow"],
+    },
+    thock: {
+      label: "Gateron Ink Black",
+      variations: 5,
+      specials: ["space", "enter", "backspace"],
+    },
+  };
+
+  const KEYBOARD_ROWS = [
+    [
+      { code: "Escape", label: "esc", w: 1, muted: true, cat: "escape" },
+      { code: "Digit1", label: "1", w: 1, muted: true, cat: "normal" },
+      { code: "Digit2", label: "2", w: 1, muted: true, cat: "normal" },
+      { code: "Digit3", label: "3", w: 1, muted: true, cat: "normal" },
+      { code: "Digit4", label: "4", w: 1, muted: true, cat: "normal" },
+      { code: "Digit5", label: "5", w: 1, muted: true, cat: "normal" },
+      { code: "Digit6", label: "6", w: 1, muted: true, cat: "normal" },
+      { code: "Digit7", label: "7", w: 1, muted: true, cat: "normal" },
+      { code: "Digit8", label: "8", w: 1, muted: true, cat: "normal" },
+      { code: "Digit9", label: "9", w: 1, muted: true, cat: "normal" },
+      { code: "Digit0", label: "0", w: 1, muted: true, cat: "normal" },
+      { code: "Minus", label: "-", w: 1, muted: true, cat: "normal" },
+      { code: "Equal", label: "=", w: 1, muted: true, cat: "normal" },
+      { code: "Backspace", label: "⌫", w: 1.85, muted: true, cat: "backspace" },
+    ],
+    [
+      { code: "Tab", label: "tab", w: 1.45, muted: true, cat: "tab" },
+      { code: "KeyQ", label: "q", w: 1, cat: "normal" },
+      { code: "KeyW", label: "w", w: 1, cat: "normal" },
+      { code: "KeyE", label: "e", w: 1, cat: "normal" },
+      { code: "KeyR", label: "r", w: 1, cat: "normal" },
+      { code: "KeyT", label: "t", w: 1, cat: "normal" },
+      { code: "KeyY", label: "y", w: 1, cat: "normal" },
+      { code: "KeyU", label: "u", w: 1, cat: "normal" },
+      { code: "KeyI", label: "i", w: 1, cat: "normal" },
+      { code: "KeyO", label: "o", w: 1, cat: "normal" },
+      { code: "KeyP", label: "p", w: 1, cat: "normal" },
+      { code: "BracketLeft", label: "[", w: 1, muted: true, cat: "normal" },
+      { code: "BracketRight", label: "]", w: 1, muted: true, cat: "normal" },
+      { code: "Backslash", label: "\\", w: 1.4, muted: true, cat: "normal" },
+    ],
+    [
+      { code: "CapsLock", label: "caps", w: 1.75, muted: true, cat: "modifier" },
+      { code: "KeyA", label: "a", w: 1, cat: "normal" },
+      { code: "KeyS", label: "s", w: 1, cat: "normal" },
+      { code: "KeyD", label: "d", w: 1, cat: "normal" },
+      { code: "KeyF", label: "f", w: 1, cat: "normal" },
+      { code: "KeyG", label: "g", w: 1, cat: "normal" },
+      { code: "KeyH", label: "h", w: 1, cat: "normal" },
+      { code: "KeyJ", label: "j", w: 1, cat: "normal" },
+      { code: "KeyK", label: "k", w: 1, cat: "normal" },
+      { code: "KeyL", label: "l", w: 1, cat: "normal" },
+      { code: "Semicolon", label: ";", w: 1, muted: true, cat: "normal" },
+      { code: "Quote", label: "'", w: 1, muted: true, cat: "normal" },
+      { code: "Enter", label: "⏎", w: 2.1, muted: true, cat: "enter" },
+    ],
+    [
+      { code: "ShiftLeft", label: "⇧", w: 2.25, muted: true, cat: "modifier" },
+      { code: "KeyZ", label: "z", w: 1, cat: "normal" },
+      { code: "KeyX", label: "x", w: 1, cat: "normal" },
+      { code: "KeyC", label: "c", w: 1, cat: "normal" },
+      { code: "KeyV", label: "v", w: 1, cat: "normal" },
+      { code: "KeyB", label: "b", w: 1, cat: "normal" },
+      { code: "KeyN", label: "n", w: 1, cat: "normal" },
+      { code: "KeyM", label: "m", w: 1, cat: "normal" },
+      { code: "Comma", label: ",", w: 1, muted: true, cat: "normal" },
+      { code: "Period", label: ".", w: 1, muted: true, cat: "normal" },
+      { code: "Slash", label: "/", w: 1, muted: true, cat: "normal" },
+      { code: "ShiftRight", label: "⇧", w: 2.6, muted: true, cat: "modifier" },
+    ],
+    [
+      { code: "ControlLeft", label: "ctrl", w: 1.25, muted: true, cat: "modifier" },
+      { code: "AltLeft", label: "opt", w: 1.25, muted: true, cat: "modifier" },
+      { code: "MetaLeft", label: "cmd", w: 1.4, muted: true, cat: "modifier" },
+      { code: "Space", label: "space", w: 6.2, muted: true, cat: "space" },
+      { code: "MetaRight", label: "cmd", w: 1.4, muted: true, cat: "modifier" },
+      { code: "AltRight", label: "opt", w: 1.25, muted: true, cat: "modifier" },
+      { code: "ControlRight", label: "ctrl", w: 1.25, muted: true, cat: "modifier" },
+    ],
+  ];
+
+  const CATEGORY_NAMES = {
+    normal: "Alphanumeric",
+    space: "Spacebar",
+    enter: "Enter / Return",
+    backspace: "Backspace",
+    tab: "Tab",
+    escape: "Escape",
+    modifier: "Modifier",
+    arrow: "Arrow",
+  };
+
+  let activeProfile = "blue";
+  let soundEnabled = true;
+  let volume = 0.75;
+  let keystrokes = 0;
+  let roundRobin = 0;
+  let audioCtx = null;
+  let gainNode = null;
+  const bufferCache = new Map();
+  const keyElements = new Map();
+  const activePressed = new Set();
+
+  // Theme Mode (Auto / Light / Dark)
+  const THEME_STORAGE_KEY = "velokeys.site.theme";
+  const themeButtons = document.querySelectorAll(".theme-btn");
+
+  function applyTheme(mode) {
+    document.documentElement.setAttribute("data-theme", mode);
+    localStorage.setItem(THEME_STORAGE_KEY, mode);
+    themeButtons.forEach((btn) => {
+      btn.classList.toggle("is-active", btn.dataset.theme === mode);
+    });
+  }
+
+  themeButtons.forEach((btn) => {
+    btn.addEventListener("click", () => applyTheme(btn.dataset.theme));
+  });
+  applyTheme(localStorage.getItem(THEME_STORAGE_KEY) || "auto");
+
+  // Web Audio API WAV Engine
+  function ensureAudio() {
+    if (!audioCtx) {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new Ctx();
+      gainNode = audioCtx.createGain();
+      gainNode.gain.value = volume;
+      gainNode.connect(audioCtx.destination);
+    }
+    if (audioCtx.state === "suspended") {
+      audioCtx.resume();
+    }
+  }
+
+  function resolveWavPath(profile, category) {
+    const spec = PROFILES[profile];
+    if (category !== "normal" && spec.specials.includes(category)) {
+      return `/sounds/${profile}/${category}.wav`;
+    }
+    roundRobin = (roundRobin % spec.variations) + 1;
+    return `/sounds/${profile}/key_${roundRobin}.wav`;
+  }
+
+  async function loadBuffer(url) {
+    if (bufferCache.has(url)) return bufferCache.get(url);
+    const promise = fetch(url)
+      .then((res) => res.arrayBuffer())
+      .then((arr) => audioCtx.decodeAudioData(arr));
+    bufferCache.set(url, promise);
+    return promise;
+  }
+
+  async function playSample(profile, category) {
+    if (!soundEnabled) return;
+    ensureAudio();
+    const url = resolveWavPath(profile, category);
+    try {
+      const buffer = await loadBuffer(url);
+      const src = audioCtx.createBufferSource();
+      src.buffer = buffer;
+      src.connect(gainNode);
+      src.start();
+    } catch {
+      // Ignore decode interruptions before user gesture completes
+    }
+  }
+
+  // UI Sync Helpers
+  const statusPill = document.getElementById("demo-status-pill");
+  const statusLabel = document.getElementById("demo-status-label");
+  const masterToggle = document.getElementById("demo-master-toggle");
+  const volumeSlider = document.getElementById("volume-slider");
+  const volumeReadout = document.getElementById("volume-readout");
+  const testerCounter = document.getElementById("tester-counter");
+  const cutawayCard = document.getElementById("cutaway-card");
+  const cutawayTitle = document.getElementById("cutaway-title");
+  const cutawaySub = document.getElementById("cutaway-sub");
+  const cutawayLabel = document.getElementById("cutaway-keycap-label");
+  const cutawayTravel = document.getElementById("cutaway-travel");
+
+  function setActiveProfile(profile, playPreview = false) {
+    if (!PROFILES[profile]) return;
+    activeProfile = profile;
+    document.querySelectorAll("[data-profile]").forEach((el) => {
+      const match = el.dataset.profile === profile;
+      if (el.classList.contains("switch-row")) el.classList.toggle("is-selected", match);
+      if (el.classList.contains("ledger-row") || el.classList.contains("studio-tab")) {
+        el.classList.toggle("is-active", match);
+      }
+    });
+    updateCutaway("K", "normal", false);
+    if (playPreview) {
+      playSample(profile, "normal");
+    }
+  }
+
+  function updateCutaway(label, category, isPressed) {
+    const cleanLabel = (label || "K").toUpperCase();
+    cutawayLabel.textContent = cleanLabel.length > 4 ? cleanLabel.slice(0, 4) : cleanLabel;
+    cutawayTitle.textContent = `FIG.1 · INSIDE KEY ${cleanLabel} · ${isPressed ? "ACTUATED" : "IDLE"}`;
+    cutawaySub.textContent = `${PROFILES[activeProfile].label} · ${CATEGORY_NAMES[category] || "Alphanumeric"}`;
+    cutawayTravel.textContent = isPressed ? "TRAVEL 4.0 mm" : "TRAVEL 0.0 mm";
+    cutawayCard.classList.toggle("is-pressed", isPressed);
+  }
+
+  masterToggle.addEventListener("click", () => {
+    soundEnabled = !soundEnabled;
+    masterToggle.classList.toggle("is-on", soundEnabled);
+    masterToggle.setAttribute("aria-checked", String(soundEnabled));
+    statusPill.classList.toggle("is-paused", !soundEnabled);
+    statusLabel.textContent = soundEnabled ? "Active" : "Paused";
+  });
+
+  volumeSlider.addEventListener("input", (e) => {
+    const pct = Number(e.target.value);
+    volume = Math.min(Math.max(pct / 100, 0), 1);
+    volumeReadout.textContent = `${pct}%`;
+    if (gainNode && audioCtx) {
+      gainNode.gain.setValueAtTime(volume, audioCtx.currentTime);
+    }
+  });
+
+  document.querySelectorAll(".switch-row, .studio-tab, .ledger-row").forEach((btn) => {
+    btn.addEventListener("click", () => setActiveProfile(btn.dataset.profile, true));
+  });
+
+  document.getElementById("tester-reset-btn").addEventListener("click", () => {
+    keystrokes = 0;
+    testerCounter.textContent = "0 KEYSTROKES";
+  });
+
+  // Build 60% Interactive Keyboard
+  const boardEl = document.getElementById("keyboard-board");
+  const codeToSpec = new Map();
+
+  KEYBOARD_ROWS.forEach((row) => {
+    const rowEl = document.createElement("div");
+    rowEl.className = "kb-row";
+
+    row.forEach((spec) => {
+      codeToSpec.set(spec.code, spec);
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `keycap${spec.muted ? " is-muted" : ""}`;
+      btn.textContent = spec.label;
+      btn.style.flex = String(spec.w);
+
+      const pressDown = (e) => {
+        e.preventDefault();
+        btn.setPointerCapture?.(e.pointerId);
+        if (!activePressed.has(spec.code)) {
+          activePressed.add(spec.code);
+          btn.classList.add("is-pressed");
+          keystrokes += 1;
+          testerCounter.textContent = `${keystrokes} KEYSTROKES`;
+          updateCutaway(spec.label, spec.cat, true);
+          playSample(activeProfile, spec.cat);
+        }
+      };
+
+      const pressUp = () => {
+        activePressed.delete(spec.code);
+        btn.classList.remove("is-pressed");
+        if (activePressed.size === 0) {
+          updateCutaway(spec.label, spec.cat, false);
+        }
+      };
+
+      btn.addEventListener("pointerdown", pressDown);
+      btn.addEventListener("pointerup", pressUp);
+      btn.addEventListener("pointercancel", pressUp);
+      keyElements.set(spec.code, btn);
+      rowEl.appendChild(btn);
+    });
+
+    boardEl.appendChild(rowEl);
+  });
+
+  // Physical Keyboard Support across the page (skipping interactive form controls)
+  window.addEventListener("keydown", (e) => {
+    if (e.metaKey || e.ctrlKey) return;
+    const tag = document.activeElement?.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA") return;
+    const spec = codeToSpec.get(e.code);
+    if (!spec) return;
+    if (e.code === "Space" || e.code === "Tab") {
+      e.preventDefault();
+    }
+    if (e.repeat) return;
+
+    activePressed.add(spec.code);
+    keyElements.get(spec.code)?.classList.add("is-pressed");
+    keystrokes += 1;
+    testerCounter.textContent = `${keystrokes} KEYSTROKES`;
+    updateCutaway(spec.label, spec.cat, true);
+    playSample(activeProfile, spec.cat);
+  });
+
+  window.addEventListener("keyup", (e) => {
+    const spec = codeToSpec.get(e.code);
+    if (!spec) return;
+    activePressed.delete(spec.code);
+    keyElements.get(spec.code)?.classList.remove("is-pressed");
+    if (activePressed.size === 0) {
+      updateCutaway(spec.label, spec.cat, false);
+    }
+  });
+})();
