@@ -1,0 +1,47 @@
+# VeloKeys
+
+**VeloKeys** is a lightweight macOS menu bar app that brings realistic mechanical keyboard sounds to your Mac. Type in your browser, notes, code editor, or any app and hear responsive switch acoustics on every keystroke—completely offline and private.
+
+This repository hosts the VeloKeys website, interactive browser Key Test Studio, and `.dmg` installer download.
+
+---
+
+## Switch Profiles Included
+
+VeloKeys comes ready out of the box with **47 audio samples** across four distinct switch profiles:
+
+- **Cherry MX Blue** — Crisp, bright clicky snap
+- **Cherry MX Red** — Smooth, quiet linear stroke
+- **Cherry MX Brown** — Subtle, balanced tactile bump
+- **Gateron Ink Black (Thock)** — Deep, resonant mechanical thock
+
+Each profile includes tailored variations for regular keys alongside dedicated sounds for **Spacebar**, **Enter**, **Backspace**, **Tab**, **Escape**, **Modifiers**, **Arrow keys**, and **Function keys**.
+
+---
+
+## Features
+
+- **Menu Bar Control** — Toggle sounds on or off, adjust independent output volume (`0%–100%`), preview switches, and switch profiles in one click without cluttering your Dock.
+- **Full-Screen Key Test Studio** — Audition switches on a 60% interactive keyboard with a live animated switch cutaway diagram (`FIG.1`) showing key travel and spring compression.
+- **Custom WAV Support** — Import your own `.wav` samples in **Settings → Sound Library** and assign them to any switch profile or key role.
+- **Per-Key Controls** — Enable or mute individual key groups (Space, Enter, Backspace, Tab, Escape, Modifiers, Arrows, Function keys) and choose whether held keys repeat sounds.
+- **Themes** — Switch cleanly between **Light**, **Dark**, or **Auto** (matching your Mac's appearance).
+- **Launch at Login** — Start VeloKeys automatically whenever you sign in to your Mac.
+- **Private & Offline** — Works 100% locally on your Mac. VeloKeys never reads, records, stores, or sends your typed text, passwords, or keystroke history.
+
+---
+
+## How to Install (macOS 13+)
+
+1. **Download & Copy**  
+   Download `VeloKeys-0.1.0.dmg` (available in `downloads/VeloKeys-0.1.0.dmg` or from the website) and drag **VeloKeys.app** into **Applications**.
+2. **Allow First Launch**  
+   Open **VeloKeys.app** from Applications. If macOS displays an unverified-developer alert on first launch, click **Done**, open **System Settings → Privacy & Security**, scroll to **Security**, and click **Open Anyway**.
+3. **Enable Input Monitoring**  
+   Follow the welcome guide to allow **VeloKeys** under **System Settings → Privacy & Security → Input Monitoring** so key presses play across all apps.
+
+---
+
+## Sound Credits
+
+Bundled mechanical switch recordings are adapted from MIT-licensed community packs (`hainguyents13/mechvibes` and `tplai/kbsim`).
