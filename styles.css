@@ -512,9 +512,50 @@ code {
 }
 
 .stem-blue { background: #338FFA; }
+.stem-box_navy { background: #2657B8; }
+.stem-buckling_spring { background: #5C738C; }
 .stem-red { background: #F0475C; }
 .stem-brown { background: #A36B42; }
 .stem-thock { background: #7A70F5; }
+.stem-cream { background: #D9AB6B; }
+.stem-alpaca { background: #E0739E; }
+.stem-holy_panda { background: #EB803D; }
+
+.switch-scroll-area {
+  max-height: 204px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.feel-filter {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 8px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+}
+
+.feel-btn {
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.feel-btn.is-active {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.ledger-row.is-hidden {
+  display: none;
+}
 
 .tag-deep {
   font-size: 0.64rem;

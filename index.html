@@ -49,14 +49,14 @@
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="hero-kicker">macOS 13+ · Native Swift · 47 Bundled WAVs</p>
+          <p class="hero-kicker">macOS 13+ · Native Swift · 87 Bundled WAVs</p>
           <h1>
             Mechanical acoustics,
             <em>built for your Mac.</em>
           </h1>
           <p class="lead">
-            Hear Cherry MX Blue, Red, Brown, or Gateron Ink Black on every keystroke across every app.
-            Preloaded 44.1 kHz audio buffers with listen-only privacy and zero network calls.
+            Hear crisp clicky switches (MX Blue, Box Navy, Buckling Spring) or soothing creamy linears and tactiles
+            (Ink Black, NK Cream, Alpaca, Holy Panda) on every keystroke—offline with listen-only privacy.
           </p>
 
           <div class="hero-cta">
@@ -125,35 +125,64 @@
             <div class="popover-divider"></div>
 
             <div class="popover-section">
-              <span class="section-label">Switches</span>
-
-              <div class="brand-group-label">Cherry MX™</div>
-              <div class="switch-list" id="popover-switch-list">
-                <button type="button" class="switch-row is-selected" data-profile="blue">
-                  <span class="stem-badge stem-blue">+</span>
-                  <span class="switch-name">Blue</span>
-                  <span class="switch-check">✓</span>
-                </button>
-                <button type="button" class="switch-row" data-profile="red">
-                  <span class="stem-badge stem-red">+</span>
-                  <span class="switch-name">Red</span>
-                  <span class="switch-check">✓</span>
-                </button>
-                <button type="button" class="switch-row" data-profile="brown">
-                  <span class="stem-badge stem-brown">+</span>
-                  <span class="switch-name">Brown</span>
-                  <span class="switch-check">✓</span>
-                </button>
+              <div class="section-row-head">
+                <span class="section-label">Switches</span>
+                <span class="mono-value">9 profiles</span>
               </div>
 
-              <div class="brand-group-label">Gateron™</div>
-              <div class="switch-list">
-                <button type="button" class="switch-row" data-profile="thock">
-                  <span class="stem-badge stem-thock">+</span>
-                  <span class="switch-name">Thock</span>
-                  <span class="tag-deep">Deep</span>
-                  <span class="switch-check">✓</span>
-                </button>
+              <div class="switch-scroll-area">
+                <div class="brand-group-label">CLICKY</div>
+                <div class="switch-list">
+                  <button type="button" class="switch-row is-selected" data-profile="blue">
+                    <span class="stem-badge stem-blue">+</span>
+                    <span class="switch-name">Blue</span>
+                    <span class="switch-check">✓</span>
+                  </button>
+                  <button type="button" class="switch-row" data-profile="box_navy">
+                    <span class="stem-badge stem-box_navy">+</span>
+                    <span class="switch-name">Box Navy</span>
+                    <span class="switch-check">✓</span>
+                  </button>
+                  <button type="button" class="switch-row" data-profile="buckling_spring">
+                    <span class="stem-badge stem-buckling_spring">+</span>
+                    <span class="switch-name">Buckling</span>
+                    <span class="switch-check">✓</span>
+                  </button>
+                </div>
+
+                <div class="brand-group-label">SOOTHING</div>
+                <div class="switch-list">
+                  <button type="button" class="switch-row" data-profile="red">
+                    <span class="stem-badge stem-red">+</span>
+                    <span class="switch-name">Red</span>
+                    <span class="switch-check">✓</span>
+                  </button>
+                  <button type="button" class="switch-row" data-profile="brown">
+                    <span class="stem-badge stem-brown">+</span>
+                    <span class="switch-name">Brown</span>
+                    <span class="switch-check">✓</span>
+                  </button>
+                  <button type="button" class="switch-row" data-profile="thock">
+                    <span class="stem-badge stem-thock">+</span>
+                    <span class="switch-name">Thock</span>
+                    <span class="switch-check">✓</span>
+                  </button>
+                  <button type="button" class="switch-row" data-profile="cream">
+                    <span class="stem-badge stem-cream">+</span>
+                    <span class="switch-name">Cream</span>
+                    <span class="switch-check">✓</span>
+                  </button>
+                  <button type="button" class="switch-row" data-profile="alpaca">
+                    <span class="stem-badge stem-alpaca">+</span>
+                    <span class="switch-name">Alpaca</span>
+                    <span class="switch-check">✓</span>
+                  </button>
+                  <button type="button" class="switch-row" data-profile="holy_panda">
+                    <span class="stem-badge stem-holy_panda">+</span>
+                    <span class="switch-name">Holy Panda</span>
+                    <span class="switch-check">✓</span>
+                  </button>
+                </div>
               </div>
             </div>
 
@@ -178,12 +207,19 @@
     <section id="switches" class="section border-top">
       <div class="container">
         <div class="section-header-row">
-          <h2>Four bundled switch packs</h2>
-          <p class="section-note">16-bit 44.1 kHz mono WAVs. Click any row to audition.</p>
+          <div>
+            <h2>Nine bundled switch packs</h2>
+            <p class="section-note">Clicky and soothing 16-bit 44.1 kHz WAV libraries. Click any row to audition.</p>
+          </div>
+          <div class="feel-filter" role="group" aria-label="Filter switches by feel">
+            <button type="button" class="feel-btn is-active" data-feel="all">All (9)</button>
+            <button type="button" class="feel-btn" data-feel="clicky">Clicky (3)</button>
+            <button type="button" class="feel-btn" data-feel="soothing">Soothing (6)</button>
+          </div>
         </div>
 
         <div class="switch-ledger">
-          <button type="button" class="ledger-row is-active" data-profile="blue">
+          <button type="button" class="ledger-row is-active" data-profile="blue" data-feel="clicky">
             <span class="ledger-id">01</span>
             <span class="ledger-title">
               <span class="stem-badge stem-blue">+</span>
@@ -194,36 +230,91 @@
             <span class="ledger-action">Preview</span>
           </button>
 
-          <button type="button" class="ledger-row" data-profile="red">
+          <button type="button" class="ledger-row" data-profile="box_navy" data-feel="clicky">
             <span class="ledger-id">02</span>
+            <span class="ledger-title">
+              <span class="stem-badge stem-box_navy">+</span>
+              <strong>Kailh Box Navy</strong>
+            </span>
+            <span class="ledger-type">Clicky · 8 WAVs</span>
+            <span class="ledger-desc">Crisp heavy click-bar snap with resonant mechanical return.</span>
+            <span class="ledger-action">Preview</span>
+          </button>
+
+          <button type="button" class="ledger-row" data-profile="buckling_spring" data-feel="clicky">
+            <span class="ledger-id">03</span>
+            <span class="ledger-title">
+              <span class="stem-badge stem-buckling_spring">+</span>
+              <strong>IBM Buckling Spring</strong>
+            </span>
+            <span class="ledger-type">Clicky · 8 WAVs</span>
+            <span class="ledger-desc">Classic Model M metallic spring click with vintage tactile energy.</span>
+            <span class="ledger-action">Preview</span>
+          </button>
+
+          <button type="button" class="ledger-row" data-profile="red" data-feel="soothing">
+            <span class="ledger-id">04</span>
             <span class="ledger-title">
               <span class="stem-badge stem-red">+</span>
               <strong>Cherry MX Red</strong>
             </span>
-            <span class="ledger-type">Linear · 13 WAVs</span>
+            <span class="ledger-type">Soothing Linear · 13 WAVs</span>
             <span class="ledger-desc">Clean bottom-out thud without click jacket noise for long writing sessions.</span>
             <span class="ledger-action">Preview</span>
           </button>
 
-          <button type="button" class="ledger-row" data-profile="brown">
-            <span class="ledger-id">03</span>
+          <button type="button" class="ledger-row" data-profile="brown" data-feel="soothing">
+            <span class="ledger-id">05</span>
             <span class="ledger-title">
               <span class="stem-badge stem-brown">+</span>
               <strong>Cherry MX Brown</strong>
             </span>
-            <span class="ledger-type">Tactile · 13 WAVs</span>
+            <span class="ledger-type">Soothing Tactile · 13 WAVs</span>
             <span class="ledger-desc">Balanced tactile bump tuned to stay restrained in shared rooms and calls.</span>
             <span class="ledger-action">Preview</span>
           </button>
 
-          <button type="button" class="ledger-row" data-profile="thock">
-            <span class="ledger-id">04</span>
+          <button type="button" class="ledger-row" data-profile="thock" data-feel="soothing">
+            <span class="ledger-id">06</span>
             <span class="ledger-title">
               <span class="stem-badge stem-thock">+</span>
               <strong>Gateron Ink Black</strong>
             </span>
-            <span class="ledger-type">Deep Thock · 8 WAVs</span>
+            <span class="ledger-type">Soothing Thock · 8 WAVs</span>
             <span class="ledger-desc">Low-pitched resonant profile with deep spacebar and return acoustics.</span>
+            <span class="ledger-action">Preview</span>
+          </button>
+
+          <button type="button" class="ledger-row" data-profile="cream" data-feel="soothing">
+            <span class="ledger-id">07</span>
+            <span class="ledger-title">
+              <span class="stem-badge stem-cream">+</span>
+              <strong>NovelKeys Cream</strong>
+            </span>
+            <span class="ledger-type">Soothing Creamy · 8 WAVs</span>
+            <span class="ledger-desc">Smooth, full-bodied POM linear with a warm, soothing clack.</span>
+            <span class="ledger-action">Preview</span>
+          </button>
+
+          <button type="button" class="ledger-row" data-profile="alpaca" data-feel="soothing">
+            <span class="ledger-id">08</span>
+            <span class="ledger-title">
+              <span class="stem-badge stem-alpaca">+</span>
+              <strong>Durock Alpaca</strong>
+            </span>
+            <span class="ledger-type">Soothing Muted · 8 WAVs</span>
+            <span class="ledger-desc">Soft, cushioned low-fatigue linear designed for calm focus.</span>
+            <span class="ledger-action">Preview</span>
+          </button>
+
+          <button type="button" class="ledger-row" data-profile="holy_panda" data-feel="soothing">
+            <span class="ledger-id">09</span>
+            <span class="ledger-title">
+              <span class="stem-badge stem-holy_panda">+</span>
+              <strong>Drop Holy Panda</strong>
+            </span>
+            <span class="ledger-type">Soothing Tactile · 8 WAVs</span>
+            <span class="ledger-desc">Warm, rounded poppy tactile bump with balanced acoustic body.</span>
             <span class="ledger-action">Preview</span>
           </button>
         </div>
@@ -244,6 +335,12 @@
               <button type="button" class="studio-tab is-active" data-profile="blue">
                 <span class="stem-badge stem-blue stem-xs">+</span> Blue
               </button>
+              <button type="button" class="studio-tab" data-profile="box_navy">
+                <span class="stem-badge stem-box_navy stem-xs">+</span> Box Navy
+              </button>
+              <button type="button" class="studio-tab" data-profile="buckling_spring">
+                <span class="stem-badge stem-buckling_spring stem-xs">+</span> Buckling
+              </button>
               <button type="button" class="studio-tab" data-profile="red">
                 <span class="stem-badge stem-red stem-xs">+</span> Red
               </button>
@@ -252,6 +349,15 @@
               </button>
               <button type="button" class="studio-tab" data-profile="thock">
                 <span class="stem-badge stem-thock stem-xs">+</span> Thock
+              </button>
+              <button type="button" class="studio-tab" data-profile="cream">
+                <span class="stem-badge stem-cream stem-xs">+</span> Cream
+              </button>
+              <button type="button" class="studio-tab" data-profile="alpaca">
+                <span class="stem-badge stem-alpaca stem-xs">+</span> Alpaca
+              </button>
+              <button type="button" class="studio-tab" data-profile="holy_panda">
+                <span class="stem-badge stem-holy_panda stem-xs">+</span> Holy Panda
               </button>
             </div>
 
@@ -367,7 +473,7 @@
             </div>
             <p class="price-summary">Full daily typing engine for macOS.</p>
             <ul class="price-list">
-              <li>All 4 built-in switch profiles (47 WAVs)</li>
+              <li>All 9 built-in switch profiles (87 WAVs)</li>
               <li>Custom WAV import &amp; per-key toggles</li>
               <li>Full-Screen Key Test Studio</li>
               <li>Light (#F6F6F3) &amp; Dark (#232323) modes</li>
@@ -384,7 +490,7 @@
             <p class="price-summary">Extra curated switch packs and studio presets.</p>
             <ul class="price-list">
               <li>Everything in Personal</li>
-              <li>Upcoming studio packs (Holy Panda, Cream, Topre)</li>
+              <li>Upcoming custom studio packs &amp; ambient layers</li>
               <li>Unlimited custom profile slots</li>
               <li>Priority Sequoia &amp; Tahoe updates</li>
             </ul>

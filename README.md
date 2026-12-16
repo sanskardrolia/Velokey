@@ -8,12 +8,20 @@ This repository hosts the VeloKeys website, interactive browser Key Test Studio,
 
 ## Switch Profiles Included
 
-VeloKeys comes ready out of the box with **47 audio samples** across four distinct switch profiles:
+VeloKeys comes ready out of the box with **87 audio samples** across nine clicky and soothing switch profiles:
 
+**Clicky**
 - **Cherry MX Blue** — Crisp, bright clicky snap
+- **Kailh Box Navy** — Heavy click-bar snap
+- **IBM Buckling Spring** — Classic metallic Model M click
+
+**Soothing & Tactile**
 - **Cherry MX Red** — Smooth, quiet linear stroke
 - **Cherry MX Brown** — Subtle, balanced tactile bump
 - **Gateron Ink Black (Thock)** — Deep, resonant mechanical thock
+- **NovelKeys Cream** — Soothing, creamy POM linear
+- **Durock Alpaca** — Muted, cushioned soothing linear
+- **Drop Holy Panda** — Warm, rounded poppy tactile
 
 Each profile includes tailored variations for regular keys alongside dedicated sounds for **Spacebar**, **Enter**, **Backspace**, **Tab**, **Escape**, **Modifiers**, **Arrow keys**, and **Function keys**.
 

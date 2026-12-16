@@ -5,6 +5,16 @@
       variations: 5,
       specials: ["space", "enter", "backspace", "tab", "escape", "modifier", "arrow"],
     },
+    box_navy: {
+      label: "Kailh Box Navy",
+      variations: 5,
+      specials: ["space", "enter", "backspace"],
+    },
+    buckling_spring: {
+      label: "IBM Buckling Spring",
+      variations: 5,
+      specials: ["space", "enter", "backspace"],
+    },
     red: {
       label: "Cherry MX Red",
       variations: 5,
@@ -17,6 +27,21 @@
     },
     thock: {
       label: "Gateron Ink Black",
+      variations: 5,
+      specials: ["space", "enter", "backspace"],
+    },
+    cream: {
+      label: "NovelKeys Cream",
+      variations: 5,
+      specials: ["space", "enter", "backspace"],
+    },
+    alpaca: {
+      label: "Durock Alpaca",
+      variations: 5,
+      specials: ["space", "enter", "backspace"],
+    },
+    holy_panda: {
+      label: "Drop Holy Panda",
       variations: 5,
       specials: ["space", "enter", "backspace"],
     },
@@ -238,6 +263,19 @@
 
   document.querySelectorAll(".switch-row, .studio-tab, .ledger-row").forEach((btn) => {
     btn.addEventListener("click", () => setActiveProfile(btn.dataset.profile, true));
+  });
+
+  document.querySelectorAll(".feel-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const feel = btn.dataset.feel;
+      document.querySelectorAll(".feel-btn").forEach((b) => {
+        b.classList.toggle("is-active", b === btn);
+      });
+      document.querySelectorAll(".ledger-row").forEach((row) => {
+        const show = feel === "all" || row.dataset.feel === feel;
+        row.classList.toggle("is-hidden", !show);
+      });
+    });
   });
 
   document.getElementById("tester-reset-btn").addEventListener("click", () => {
