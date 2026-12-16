@@ -1,0 +1,63 @@
+{
+  "appName": "VeloKeys",
+  "latestVersion": "0.2.0",
+  "releasesURL": "https://github.com/sanskardrolia/Velokey/releases",
+  "releases": [
+    {
+      "version": "0.2.0",
+      "title": "Auto-Update, Changelog & 5 New Switch Packs",
+      "date": "2026-12-17",
+      "summary": "Adds native auto-update checks with one-click DMG installation, an in-app and web Changelog, and 5 new MIT-licensed clicky and soothing switch packs.",
+      "downloadURL": "https://github.com/sanskardrolia/Velokey/releases/download/v0.2.0/VeloKeys-0.2.0.dmg",
+      "releaseURL": "https://github.com/sanskardrolia/Velokey/releases/tag/v0.2.0",
+      "changes": [
+        {
+          "kind": "added",
+          "text": "Automatic update checker with background schedule, live download progress, and Install & Relaunch"
+        },
+        {
+          "kind": "added",
+          "text": "In-app Updates & Changelog window and Settings tab with direct Open on Web option"
+        },
+        {
+          "kind": "added",
+          "text": "Website Changelog section and JSON release feed synced with GitHub Releases"
+        },
+        {
+          "kind": "added",
+          "text": "5 new switch packs across Clicky (Kailh Box Navy, IBM Buckling Spring) and Soothing (NovelKeys Cream, Durock Alpaca, Drop Holy Panda)"
+        },
+        {
+          "kind": "improved",
+          "text": "Grouped Clicky and Soothing switch sections in the Menu Bar popover and scrollable Key Test Studio tabs"
+        }
+      ]
+    },
+    {
+      "version": "0.1.0",
+      "title": "Initial Release",
+      "date": "2026-12-08",
+      "summary": "Lightweight macOS menu bar keyboard acoustics with 4 switch profiles, full-screen Key Test Studio, and listen-only privacy.",
+      "downloadURL": "https://github.com/sanskardrolia/Velokey/releases/download/v0.1.0/VeloKeys-0.1.0.dmg",
+      "releaseURL": "https://github.com/sanskardrolia/Velokey/releases/tag/v0.1.0",
+      "changes": [
+        {
+          "kind": "added",
+          "text": "Cherry MX Blue, Cherry MX Red, Cherry MX Brown, and Gateron Ink Black (Thock) switch profiles"
+        },
+        {
+          "kind": "added",
+          "text": "Preloaded 24-voice AVAudioEngine pool with zero-lag 44.1 kHz mono PCM playback"
+        },
+        {
+          "kind": "added",
+          "text": "Listen-only CGEventTap input monitoring with per-key role filters and auto-repeat control"
+        },
+        {
+          "kind": "added",
+          "text": "Full-Screen Key Test Studio with live spring cutaway diagram and solid Light (#F6F6F3) / Dark (#232323) themes"
+        }
+      ]
+    }
+  ]
+}

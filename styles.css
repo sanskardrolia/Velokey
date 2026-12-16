@@ -1331,6 +1331,181 @@ code {
   background: #FFFFFF;
 }
 
+/* Changelog & Releases */
+.changelog-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.changelog-filter-btn {
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: transform 90ms ease-out, background-color 120ms ease, color 120ms ease;
+}
+
+.changelog-filter-btn.is-active {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.changelog-filter-btn:active {
+  transform: scale(0.96);
+}
+
+.autoupdate-callout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--surface);
+}
+
+.autoupdate-copy {
+  margin: 0;
+  font-size: 0.87rem;
+  color: var(--text-secondary);
+  max-width: 72ch;
+}
+
+.changelog-list {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.release-entry {
+  padding: 24px 26px;
+  border-bottom: 1px solid var(--border);
+}
+
+.release-entry:last-child {
+  border-bottom: 0;
+}
+
+.release-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.release-head-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.release-version {
+  font-family: var(--mono);
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+}
+
+.release-badge-latest {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--accent);
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+}
+
+.release-date {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--text-tertiary);
+}
+
+.release-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.release-title {
+  margin: 0 0 6px;
+  font-size: 1.08rem;
+  letter-spacing: -0.015em;
+}
+
+.release-summary {
+  margin: 0 0 16px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.release-changes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.release-change-item {
+  display: grid;
+  grid-template-columns: 82px 1fr;
+  gap: 12px;
+  align-items: baseline;
+  font-size: 0.88rem;
+  color: var(--text);
+}
+
+.change-kind-pill {
+  font-family: var(--mono);
+  font-size: 0.69rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 7px;
+  border-radius: 5px;
+  text-align: center;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.change-kind-added {
+  color: var(--accent);
+  border-color: rgba(20, 184, 173, 0.38);
+}
+
+.change-kind-improved {
+  color: #3B82F6;
+  border-color: rgba(59, 130, 246, 0.35);
+}
+
+.change-kind-fixed {
+  color: #D97706;
+  border-color: rgba(217, 119, 6, 0.35);
+}
+
 /* FAQ Split */
 .faq-layout {
   display: grid;

@@ -359,4 +359,280 @@
       updateCutaway(spec.label, spec.cat, false);
     }
   });
+
+  // Changelog & Live Release Feed (/releases.json + GitHub Releases merge)
+  const FALLBACK_RELEASES = [
+    {
+      version: "0.2.0",
+      title: "Auto-Update, Changelog & 5 New Switch Packs",
+      date: "2026-12-17",
+      summary:
+        "Adds native auto-update checks with one-click DMG installation, an in-app and web Changelog, and 5 new MIT-licensed clicky and soothing switch packs.",
+      downloadURL: "/downloads/VeloKeys-0.2.0.dmg",
+      releaseURL: "https://github.com/sanskardrolia/Velokey/releases/tag/v0.2.0",
+      changes: [
+        {
+          kind: "added",
+          text: "Automatic update checker with background schedule, live download progress, and Install & Relaunch",
+        },
+        {
+          kind: "added",
+          text: "In-app Updates & Changelog window and Settings tab with direct Open on Web option",
+        },
+        {
+          kind: "added",
+          text: "Website Changelog section and JSON release feed synced with GitHub Releases",
+        },
+        {
+          kind: "added",
+          text: "5 new switch packs across Clicky (Kailh Box Navy, IBM Buckling Spring) and Soothing (NovelKeys Cream, Durock Alpaca, Drop Holy Panda)",
+        },
+        {
+          kind: "improved",
+          text: "Grouped Clicky and Soothing switch sections in the Menu Bar popover and scrollable Key Test Studio tabs",
+        },
+      ],
+    },
+    {
+      version: "0.1.0",
+      title: "Initial Release",
+      date: "2026-12-08",
+      summary:
+        "Lightweight macOS menu bar keyboard acoustics with 4 switch profiles, full-screen Key Test Studio, and listen-only privacy.",
+      downloadURL: "https://github.com/sanskardrolia/Velokey/releases/download/v0.1.0/VeloKeys-0.1.0.dmg",
+      releaseURL: "https://github.com/sanskardrolia/Velokey/releases/tag/v0.1.0",
+      changes: [
+        {
+          kind: "added",
+          text: "Cherry MX Blue, Cherry MX Red, Cherry MX Brown, and Gateron Ink Black (Thock) switch profiles",
+        },
+        {
+          kind: "added",
+          text: "Preloaded 24-voice AVAudioEngine pool with zero-lag 44.1 kHz mono PCM playback",
+        },
+        {
+          kind: "added",
+          text: "Listen-only CGEventTap input monitoring with per-key role filters and auto-repeat control",
+        },
+        {
+          kind: "added",
+          text: "Full-Screen Key Test Studio with live spring cutaway diagram and solid Light (#F6F6F3) / Dark (#232323) themes",
+        },
+      ],
+    },
+  ];
+
+  const changelogListEl = document.getElementById("changelog-list");
+  const changelogStatusEl = document.getElementById("changelog-sync-status");
+  let loadedReleases = FALLBACK_RELEASES.slice();
+  let activeChangeFilter = "all";
+
+  function parseGitHubMarkdown(body) {
+    let kind = "added";
+    const summary = [];
+    const changes = [];
+    for (const rawLine of (body || "").split(/\r?\n/)) {
+      const line = rawLine.trim();
+      if (!line) continue;
+      const lower = line.toLowerCase();
+      if (lower.startsWith("#")) {
+        if (lower.includes("fix")) kind = "fixed";
+        else if (lower.includes("improv") || lower.includes("chang") || lower.includes("updat")) kind = "improved";
+        else if (lower.includes("add") || lower.includes("new") || lower.includes("featur")) kind = "added";
+        continue;
+      }
+      if (line.startsWith("- ") || line.startsWith("* ")) {
+        const text = line.slice(2).replace(/\*\*/g, "").trim();
+        if (text) changes.push({ kind, text });
+      } else if (changes.length === 0 && !line.startsWith("```") && !line.startsWith(">")) {
+        summary.push(line.replace(/\*\*/g, ""));
+      }
+    }
+    return { summary: summary.join(" "), changes };
+  }
+
+  function mergeReleases(remote, base) {
+    const map = new Map();
+    base.forEach((r) => map.set(r.version, r));
+    remote.forEach((r) => {
+      const existing = map.get(r.version);
+      if (existing) {
+        map.set(r.version, {
+          ...existing,
+          ...r,
+          summary: r.summary || existing.summary,
+          changes: r.changes && r.changes.length ? r.changes : existing.changes,
+          downloadURL: r.downloadURL || existing.downloadURL,
+          releaseURL: r.releaseURL || existing.releaseURL,
+        });
+      } else {
+        map.set(r.version, r);
+      }
+    });
+    return Array.from(map.values()).sort((a, b) =>
+      b.version.localeCompare(a.version, undefined, { numeric: true })
+    );
+  }
+
+  function renderChangelog() {
+    if (!changelogListEl) return;
+    changelogListEl.innerHTML = "";
+
+    loadedReleases.forEach((release, idx) => {
+      const visibleChanges = (release.changes || []).filter(
+        (c) => activeChangeFilter === "all" || c.kind === activeChangeFilter
+      );
+      if (activeChangeFilter !== "all" && visibleChanges.length === 0) return;
+
+      const article = document.createElement("article");
+      article.className = "release-entry";
+
+      const head = document.createElement("div");
+      head.className = "release-head";
+
+      const left = document.createElement("div");
+      left.className = "release-head-left";
+
+      const ver = document.createElement("span");
+      ver.className = "release-version";
+      ver.textContent = `v${release.version}`;
+      left.appendChild(ver);
+
+      if (idx === 0) {
+        const latestBadge = document.createElement("span");
+        latestBadge.className = "release-badge-latest";
+        latestBadge.textContent = "LATEST";
+        left.appendChild(latestBadge);
+      }
+
+      if (release.date) {
+        const dateEl = document.createElement("span");
+        dateEl.className = "release-date";
+        dateEl.textContent = release.date;
+        left.appendChild(dateEl);
+      }
+
+      const actions = document.createElement("div");
+      actions.className = "release-actions";
+
+      if (release.downloadURL) {
+        const dl = document.createElement("a");
+        dl.href = release.downloadURL;
+        dl.className = "btn btn-sm btn-ghost";
+        dl.textContent = `VeloKeys-${release.version}.dmg ↓`;
+        dl.setAttribute("download", "");
+        actions.appendChild(dl);
+      }
+
+      if (release.releaseURL) {
+        const gh = document.createElement("a");
+        gh.href = release.releaseURL;
+        gh.target = "_blank";
+        gh.rel = "noopener noreferrer";
+        gh.className = "btn btn-sm btn-ghost";
+        gh.textContent = "Notes ↗";
+        actions.appendChild(gh);
+      }
+
+      head.appendChild(left);
+      head.appendChild(actions);
+      article.appendChild(head);
+
+      const title = document.createElement("h3");
+      title.className = "release-title";
+      title.textContent = release.title;
+      article.appendChild(title);
+
+      if (release.summary) {
+        const summary = document.createElement("p");
+        summary.className = "release-summary";
+        summary.textContent = release.summary;
+        article.appendChild(summary);
+      }
+
+      if (visibleChanges.length > 0) {
+        const list = document.createElement("ul");
+        list.className = "release-changes";
+        visibleChanges.forEach((item) => {
+          const li = document.createElement("li");
+          li.className = "release-change-item";
+
+          const pill = document.createElement("span");
+          pill.className = `change-kind-pill change-kind-${item.kind}`;
+          pill.textContent = item.kind;
+
+          const text = document.createElement("span");
+          text.textContent = item.text;
+
+          li.appendChild(pill);
+          li.appendChild(text);
+          list.appendChild(li);
+        });
+        article.appendChild(list);
+      }
+
+      changelogListEl.appendChild(article);
+    });
+  }
+
+  document.querySelectorAll(".changelog-filter-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeChangeFilter = btn.dataset.changeFilter || "all";
+      document.querySelectorAll(".changelog-filter-btn").forEach((b) => {
+        b.classList.toggle("is-active", b === btn);
+      });
+      renderChangelog();
+    });
+  });
+
+  async function hydrateChangelog() {
+    renderChangelog();
+    try {
+      const localRes = await fetch("/releases.json");
+      if (localRes.ok) {
+        const manifest = await localRes.json();
+        if (Array.isArray(manifest.releases) && manifest.releases.length) {
+          loadedReleases = mergeReleases(manifest.releases, loadedReleases);
+          if (changelogStatusEl) changelogStatusEl.textContent = "WEB FEED · SYNCED";
+          renderChangelog();
+        }
+      }
+    } catch {
+      // Static fallback stays rendered on file:// previews
+    }
+
+    try {
+      const ghRes = await fetch("https://api.github.com/repos/sanskardrolia/Velokey/releases?per_page=10", {
+        headers: { Accept: "application/vnd.github+json" },
+      });
+      if (ghRes.ok) {
+        const ghReleases = await ghRes.json();
+        const normalized = ghReleases
+          .filter((r) => !r.draft && !r.prerelease)
+          .map((r) => {
+            const version = String(r.tag_name || "").replace(/^v/i, "");
+            const dmg = (r.assets || []).find((a) => a.name.toLowerCase().endsWith(".dmg"));
+            const parsed = parseGitHubMarkdown(r.body || "");
+            return {
+              version,
+              title: r.name || `VeloKeys ${version}`,
+              date: (r.published_at || "").slice(0, 10),
+              summary: parsed.summary,
+              downloadURL: dmg ? dmg.browser_download_url : null,
+              releaseURL: r.html_url,
+              changes: parsed.changes,
+            };
+          });
+        if (normalized.length) {
+          loadedReleases = mergeReleases(normalized, loadedReleases);
+          if (changelogStatusEl) changelogStatusEl.textContent = "GITHUB RELEASES · LIVE";
+          renderChangelog();
+        }
+      }
+    } catch {
+      // Offline / rate-limited silently keeps /releases.json data
+    }
+  }
+
+  hydrateChangelog();
 })();

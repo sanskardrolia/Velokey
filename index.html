@@ -30,6 +30,7 @@
         <a href="#architecture">Architecture</a>
         <a href="#pricing">Pricing</a>
         <a href="#install">Install</a>
+        <a href="#changelog">Changelog</a>
         <a href="#faq">FAQ</a>
       </nav>
 
@@ -62,7 +63,7 @@
           <div class="hero-cta">
             <a href="#install" class="btn btn-primary btn-lg">
               Download VeloKeys
-              <span class="btn-meta">v0.1.0 ↓</span>
+              <span class="btn-meta">v0.2.0 ↓</span>
             </a>
             <a href="#tester" class="btn btn-ghost btn-lg">Open Browser Tester ↓</a>
           </div>
@@ -196,6 +197,10 @@
               <a href="#architecture" class="popover-action-row">
                 <span>VeloKeys Settings…</span>
                 <span class="action-hint">macOS</span>
+              </a>
+              <a href="#changelog" class="popover-action-row">
+                <span>Updates &amp; Changelog…</span>
+                <span class="action-hint">v0.2.0</span>
               </a>
             </div>
           </div>
@@ -445,12 +450,21 @@
             </p>
           </div>
 
-          <div class="bento-cell bento-wide">
+          <div class="bento-cell">
             <span class="cell-index">04 · CUSTOM LIBRARY</span>
             <h3>Import Any 16-bit 44.1 kHz Mono WAV</h3>
             <p>
-              Add custom switch recordings directly in Settings → Sound Library, map them to key categories, audition
-              each file, or switch between off-white (#F6F6F3) and #232323 dark themes.
+              Add custom switch recordings directly in Settings → Sound Library, map them to key categories, or switch
+              between off-white (#F6F6F3) and #232323 dark themes.
+            </p>
+          </div>
+
+          <div class="bento-cell">
+            <span class="cell-index">05 · AUTO-UPDATES</span>
+            <h3>Background Checks &amp; Changelog</h3>
+            <p>
+              Enable automatic update checks in Settings → Updates to download new `.dmg` builds, view release notes in-app,
+              or jump straight to the Web Changelog.
             </p>
           </div>
         </div>
@@ -475,9 +489,10 @@
             <ul class="price-list">
               <li>All 9 built-in switch profiles (87 WAVs)</li>
               <li>Custom WAV import &amp; per-key toggles</li>
+              <li>Auto-update checks &amp; in-app changelog</li>
               <li>Full-Screen Key Test Studio</li>
               <li>Light (#F6F6F3) &amp; Dark (#232323) modes</li>
-              <li>100% offline listen-only privacy</li>
+              <li>100% offline listen-only keystroke privacy</li>
             </ul>
             <a href="#install" class="btn btn-primary btn-block">Download Free .dmg ↓</a>
           </article>
@@ -508,9 +523,9 @@
             <h2>How to install on macOS</h2>
             <p class="section-note">Review these quick macOS security &amp; permission steps before downloading.</p>
           </div>
-          <a href="/downloads/VeloKeys-0.1.0.dmg" class="btn btn-primary" download>
-            Download VeloKeys-0.1.0.dmg
-            <span class="btn-meta">1.2 MB</span>
+          <a href="/downloads/VeloKeys-0.2.0.dmg" class="btn btn-primary" download>
+            Download VeloKeys-0.2.0.dmg
+            <span class="btn-meta" id="install-dmg-size">1.7 MB</span>
           </a>
         </div>
 
@@ -521,10 +536,10 @@
               <span class="cell-index">STEP 01 · MOUNT &amp; COPY</span>
               <h3>Drag VeloKeys into Applications</h3>
               <p>
-                Double-click <code>VeloKeys-0.1.0.dmg</code> to mount the disk image, then drag
+                Double-click <code>VeloKeys-0.2.0.dmg</code> to mount the disk image, then drag
                 <strong>VeloKeys.app</strong> onto the <strong>Applications</strong> folder shortcut.
               </p>
-              <a href="/downloads/VeloKeys-0.1.0.dmg" class="btn btn-primary btn-sm" download>Download VeloKeys-0.1.0.dmg</a>
+              <a href="/downloads/VeloKeys-0.2.0.dmg" class="btn btn-primary btn-sm" download>Download VeloKeys-0.2.0.dmg</a>
             </div>
 
             <div class="mock-frame" aria-label="macOS DMG installer window mockup">
@@ -637,6 +652,46 @@
       </div>
     </section>
 
+    <!-- Changelog & Auto-Update -->
+    <section id="changelog" class="section border-top">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <h2>Changelog &amp; Releases</h2>
+            <p class="section-note">Synced across the macOS app (Updates &amp; Changelog), GitHub Releases, and the web.</p>
+          </div>
+          <div class="changelog-controls">
+            <div class="feel-filter" role="group" aria-label="Filter changelog items">
+              <button type="button" class="changelog-filter-btn is-active" data-change-filter="all">All</button>
+              <button type="button" class="changelog-filter-btn" data-change-filter="added">Added</button>
+              <button type="button" class="changelog-filter-btn" data-change-filter="improved">Improved</button>
+              <button type="button" class="changelog-filter-btn" data-change-filter="fixed">Fixed</button>
+            </div>
+            <a
+              href="https://github.com/sanskardrolia/Velokey/releases"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-sm btn-ghost"
+            >GitHub Releases ↗</a>
+          </div>
+        </div>
+
+        <div class="autoupdate-callout">
+          <div>
+            <span class="cell-index" style="margin-bottom: 4px;">IN-APP AUTO-UPDATE</span>
+            <p class="autoupdate-copy">
+              Turn on <strong>Check for updates automatically</strong> (and optional auto-download) under
+              <strong>Settings → Updates</strong> or <strong>Updates &amp; Changelog…</strong> in the menu bar to install
+              new <code>.dmg</code> releases with one click.
+            </p>
+          </div>
+          <span class="mono-tag" id="changelog-sync-status">LOCAL MANIFEST</span>
+        </div>
+
+        <div class="changelog-list" id="changelog-list"></div>
+      </div>
+    </section>
+
     <!-- FAQ -->
     <section id="faq" class="section border-top">
       <div class="container faq-layout">
@@ -656,11 +711,15 @@
           </details>
           <details class="faq-item">
             <summary>How do I install from the .dmg?</summary>
-            <p>Open <code>VeloKeys-0.1.0.dmg</code>, drag <strong>VeloKeys.app</strong> into <strong>Applications</strong>, and open it. If macOS blocks first launch, click Done, then click <strong>Open Anyway</strong> under <strong>System Settings → Privacy &amp; Security</strong>.</p>
+            <p>Open <code>VeloKeys-0.2.0.dmg</code>, drag <strong>VeloKeys.app</strong> into <strong>Applications</strong>, and open it. If macOS blocks first launch, click Done, then click <strong>Open Anyway</strong> under <strong>System Settings → Privacy &amp; Security</strong>.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do automatic updates work?</summary>
+            <p>VeloKeys checks GitHub Releases automatically when enabled under <strong>Settings → Updates</strong>. When a new version ships, click <strong>Update Now</strong> to download the <code>.dmg</code>, replace the app cleanly, and relaunch — or click <strong>Open on Web</strong> to read the full Changelog.</p>
           </details>
           <details class="faq-item">
             <summary>Where do the bundled WAV samples come from?</summary>
-            <p>Bundled Cherry MX Blue, Red, Brown, and Gateron Ink Black WAVs are adapted from MIT-licensed Mechvibes and tplai/kbsim packs with full attribution inside the app bundle.</p>
+            <p>Bundled switch WAVs across all 9 clicky and soothing profiles are adapted from MIT-licensed Mechvibes and tplai/kbsim packs with full attribution inside the app bundle.</p>
           </details>
         </div>
       </div>
@@ -671,14 +730,15 @@
     <div class="container footer-inner">
       <div class="brand">
         <img src="/favicon.svg" alt="" class="brand-icon" width="20" height="20" />
-        <span>VeloKeys · v0.1.0</span>
+        <span>VeloKeys · v0.2.0</span>
       </div>
       <div class="footer-links">
         <a href="#tester">Tester</a>
         <a href="#architecture">Architecture</a>
         <a href="#pricing">Pricing</a>
         <a href="#install">Install</a>
-        <a href="#install">Install &amp; Download</a>
+        <a href="#changelog">Changelog</a>
+        <a href="#faq">FAQ</a>
       </div>
     </div>
   </footer>
