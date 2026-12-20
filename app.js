@@ -610,12 +610,31 @@
   // Changelog & Live Release Feed (Concise Landing View: latest 3 releases with collapsible highlights)
   const FALLBACK_RELEASES = [
     {
+      version: "0.2.5",
+      title: "Immersive Typing Test Fix in App",
+      date: "2026-12-20",
+      summary:
+        "Fixes keyboard focus and input capture inside Key Test Studio on macOS and adds an immersive Typing Test layout with progress track and live WPM readout.",
+      downloadURL: "/downloads/VeloKeys-0.2.5.dmg",
+      releaseURL: "https://github.com/sanskardrolia/Velokey/releases/tag/v0.2.5",
+      changes: [
+        {
+          kind: "fixed",
+          text: "Key Test Studio now captures all physical keystrokes reliably via hiddenTitleBar key window + AppKit first responder",
+        },
+        {
+          kind: "improved",
+          text: "Immersive Typing Test UI with live WPM hero readout, smooth progress hairline, larger prompt typography, and instant completion summary",
+        },
+      ],
+    },
+    {
       version: "0.2.4",
       title: "Typing Test (WPM) in App & Web",
       date: "2026-12-20",
       summary:
         "Adds a built-in Typing Test (live WPM, accuracy %, and timer) inside Key Test Studio in both the macOS app and web tester, with a cleaner concise Changelog.",
-      downloadURL: "/downloads/VeloKeys-0.2.4.dmg",
+      downloadURL: "https://github.com/sanskardrolia/Velokey/releases/download/v0.2.4/VeloKeys-0.2.4.dmg",
       releaseURL: "https://github.com/sanskardrolia/Velokey/releases/tag/v0.2.4",
       changes: [
         {
