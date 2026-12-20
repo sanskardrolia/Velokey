@@ -748,6 +748,37 @@ code {
   gap: 10px;
 }
 
+.keycap-accent-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-right: 6px;
+  border-right: 1px solid var(--border);
+}
+
+.accent-dot {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  outline: 1.8px solid transparent;
+  outline-offset: 2px;
+  transition: transform 90ms ease-out, outline-color 120ms ease;
+}
+
+.accent-dot:active {
+  transform: scale(0.9);
+}
+
+.accent-dot-blue { background: #2563EB; }
+.accent-dot-red { background: #D4352B; }
+
+.accent-dot.is-active {
+  outline-color: var(--text);
+}
+
 .mono-tag {
   font-family: var(--mono);
   font-size: 0.72rem;
@@ -835,14 +866,24 @@ code {
 }
 
 .keycap.is-esc {
-  background: #D4352B;
+  background: #2563EB;
   color: #FFFFFF;
   font-weight: 700;
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow: 0 3.5px 0 #17409E;
+}
+
+.keycap.is-esc:hover {
+  background: #3370F0;
+}
+
+.kb-chassis[data-esc-accent="red"] .keycap.is-esc {
+  background: #D4352B;
   border-color: rgba(255, 255, 255, 0.18);
   box-shadow: 0 3.5px 0 #8F2019;
 }
 
-.keycap.is-esc:hover {
+.kb-chassis[data-esc-accent="red"] .keycap.is-esc:hover {
   background: #DF3D32;
 }
 
@@ -870,9 +911,14 @@ code {
 }
 
 .keycap.is-esc.is-pressed {
-  background: #E54237;
+  background: #3B82F6;
   border-color: rgba(255, 255, 255, 0.78);
   color: #FFFFFF;
+  box-shadow: 0 1px 0 #17409E;
+}
+
+.kb-chassis[data-esc-accent="red"] .keycap.is-esc.is-pressed {
+  background: #E54237;
   box-shadow: 0 1px 0 #8F2019;
 }
 

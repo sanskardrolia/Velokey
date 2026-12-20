@@ -292,7 +292,18 @@
   const boardEl = document.getElementById("keyboard-board");
   const chassisEl = document.createElement("div");
   chassisEl.className = "kb-chassis";
+  chassisEl.setAttribute("data-esc-accent", "blue");
   const codeToSpec = new Map();
+
+  document.querySelectorAll("[data-key-accent]").forEach((dot) => {
+    dot.addEventListener("click", () => {
+      const accent = dot.dataset.keyAccent || "blue";
+      chassisEl.setAttribute("data-esc-accent", accent);
+      document.querySelectorAll("[data-key-accent]").forEach((b) => {
+        b.classList.toggle("is-active", b === dot);
+      });
+    });
+  });
 
   KEYBOARD_ROWS.forEach((row) => {
     const rowEl = document.createElement("div");
@@ -387,12 +398,31 @@
   // Changelog & Live Release Feed (/releases.json + GitHub Releases merge)
   const FALLBACK_RELEASES = [
     {
+      version: "0.2.2",
+      title: "Unibody 60% Keyboard & Blue Accent Keycap",
+      date: "2026-12-20",
+      summary:
+        "Introduces the sculpted matte unibody 60% keyboard layout in both the macOS app and browser studio, with a new Cobalt Blue Esc keycap accent and Red/Blue switcher.",
+      downloadURL: "/downloads/VeloKeys-0.2.2.dmg",
+      releaseURL: "https://github.com/sanskardrolia/Velokey/releases/tag/v0.2.2",
+      changes: [
+        {
+          kind: "added",
+          text: "Cobalt Blue (#2563EB) keycap accent default with an inline Blue / Red accent switcher in Key Test Studio",
+        },
+        {
+          kind: "improved",
+          text: "Matte unibody 60% keyboard chassis with sculpted two-tone keycaps, top-left legends, and minimalist spacebar across macOS and web",
+        },
+      ],
+    },
+    {
       version: "0.2.1",
       title: "Thocky Lubed Linear Pack & Menu Bar Polish",
       date: "2026-12-20",
       summary:
         "Adds a new CC0 Thocky switch profile (lubed Gateron Black + Keychron K10 spacebar) and auto-dismisses the menu bar popover when opening app windows.",
-      downloadURL: "/downloads/VeloKeys-0.2.1.dmg",
+      downloadURL: "https://github.com/sanskardrolia/Velokey/releases/download/v0.2.1/VeloKeys-0.2.1.dmg",
       releaseURL: "https://github.com/sanskardrolia/Velokey/releases/tag/v0.2.1",
       changes: [
         {

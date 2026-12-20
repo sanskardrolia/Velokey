@@ -1,8 +1,26 @@
 {
   "appName": "VeloKeys",
-  "latestVersion": "0.2.1",
+  "latestVersion": "0.2.2",
   "releasesURL": "https://github.com/sanskardrolia/Velokey/releases",
   "releases": [
+    {
+      "version": "0.2.2",
+      "title": "Unibody 60% Keyboard & Blue Accent Keycap",
+      "date": "2026-12-20",
+      "summary": "Introduces the sculpted matte unibody 60% keyboard layout in both the macOS app and browser studio, with a new Cobalt Blue Esc keycap accent and Red/Blue switcher.",
+      "downloadURL": "https://github.com/sanskardrolia/Velokey/releases/download/v0.2.2/VeloKeys-0.2.2.dmg",
+      "releaseURL": "https://github.com/sanskardrolia/Velokey/releases/tag/v0.2.2",
+      "changes": [
+        {
+          "kind": "added",
+          "text": "Cobalt Blue (#2563EB) keycap accent default with an inline Blue / Red accent switcher in Key Test Studio"
+        },
+        {
+          "kind": "improved",
+          "text": "Matte unibody 60% keyboard chassis with sculpted two-tone keycaps, top-left legends, and minimalist spacebar across macOS and web"
+        }
+      ]
+    },
     {
       "version": "0.2.1",
       "title": "Thocky Lubed Linear Pack & Menu Bar Polish",
