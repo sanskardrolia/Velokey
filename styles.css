@@ -217,6 +217,11 @@ code {
   border-color: var(--border-strong);
 }
 
+.btn-ghost.is-active {
+  background: var(--surface-subtle);
+  border-color: var(--accent);
+}
+
 .btn-disabled,
 .btn:disabled {
   opacity: 0.55;
@@ -513,6 +518,7 @@ code {
 
 .stem-blue { background: #338FFA; }
 .stem-box_navy { background: #2657B8; }
+.stem-box_jade { background: #16A34A; }
 .stem-buckling_spring { background: #5C738C; }
 .stem-red { background: #F0475C; }
 .stem-brown { background: #A36B42; }

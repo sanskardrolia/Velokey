@@ -1,8 +1,30 @@
 {
   "appName": "VeloKeys",
-  "latestVersion": "0.2.2",
+  "latestVersion": "0.2.3",
   "releasesURL": "https://github.com/sanskardrolia/Velokey/releases",
   "releases": [
+    {
+      "version": "0.2.3",
+      "title": "Kailh Box Jade & Smart Press + Release Acoustics",
+      "date": "2026-12-20",
+      "summary": "Adds the CC0 Kailh Box Jade click-bar switch profile and pairs every keystroke with smart key-up release acoustics across the macOS app and web tester.",
+      "downloadURL": "https://github.com/sanskardrolia/Velokey/releases/download/v0.2.3/VeloKeys-0.2.3.dmg",
+      "releaseURL": "https://github.com/sanskardrolia/Velokey/releases/tag/v0.2.3",
+      "changes": [
+        {
+          "kind": "added",
+          "text": "Kailh Box Jade switch profile with dedicated press and release click-bar WAVs (119 total WAVs across 11 profiles)"
+        },
+        {
+          "kind": "added",
+          "text": "Smart press + release sound pairing: plays native key-up WAVs (Box Jade & Thocky) or damped spring-return buffers for all other profiles, with orphan-release protection"
+        },
+        {
+          "kind": "added",
+          "text": "Play Key Release toggle in Settings → Keys, Key Test Studio, and Website Browser Tester"
+        }
+      ]
+    },
     {
       "version": "0.2.2",
       "title": "Unibody 60% Keyboard & Blue Accent Keycap",

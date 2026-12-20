@@ -50,20 +50,20 @@
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="hero-kicker">macOS 13+ · Native Swift · 96 Bundled WAVs</p>
+          <p class="hero-kicker">macOS 13+ · Native Swift · 119 Bundled WAVs</p>
           <h1>
             Mechanical acoustics,
             <em>built for your Mac.</em>
           </h1>
           <p class="lead">
-            Hear crisp clicky switches (MX Blue, Box Navy, Buckling Spring) or deep thocky and soothing linears
-            (Thocky Lubed Black, Ink Black, NK Cream, Alpaca, Holy Panda) on every keystroke—offline with listen-only privacy.
+            Hear crisp clicky switches (MX Blue, Box Navy, Box Jade, Buckling Spring) or deep thocky and soothing linears
+            (Thocky Lubed Black, Ink Black, NK Cream, Alpaca, Holy Panda) with paired press + release acoustics—offline and private.
           </p>
 
           <div class="hero-cta">
             <a href="#install" class="btn btn-primary btn-lg">
               Download VeloKeys
-              <span class="btn-meta">v0.2.2 ↓</span>
+              <span class="btn-meta">v0.2.3 ↓</span>
             </a>
             <a href="#tester" class="btn btn-ghost btn-lg">Open Browser Tester ↓</a>
           </div>
@@ -128,7 +128,7 @@
             <div class="popover-section">
               <div class="section-row-head">
                 <span class="section-label">Switches</span>
-                <span class="mono-value">10 profiles</span>
+                <span class="mono-value">11 profiles</span>
               </div>
 
               <div class="switch-scroll-area">
@@ -142,6 +142,11 @@
                   <button type="button" class="switch-row" data-profile="box_navy">
                     <span class="stem-badge stem-box_navy">+</span>
                     <span class="switch-name">Box Navy</span>
+                    <span class="switch-check">✓</span>
+                  </button>
+                  <button type="button" class="switch-row" data-profile="box_jade">
+                    <span class="stem-badge stem-box_jade">+</span>
+                    <span class="switch-name">Box Jade</span>
                     <span class="switch-check">✓</span>
                   </button>
                   <button type="button" class="switch-row" data-profile="buckling_spring">
@@ -205,7 +210,7 @@
               </a>
               <a href="#changelog" class="popover-action-row">
                 <span>Updates &amp; Changelog…</span>
-                <span class="action-hint">v0.2.2</span>
+                <span class="action-hint">v0.2.3</span>
               </a>
             </div>
           </div>
@@ -218,12 +223,12 @@
       <div class="container">
         <div class="section-header-row">
           <div>
-            <h2>Ten bundled switch packs</h2>
-            <p class="section-note">Clicky, thocky, and soothing 16-bit 44.1 kHz WAV libraries. Click any row to audition.</p>
+            <h2>Eleven bundled switch packs</h2>
+            <p class="section-note">Clicky, thocky, and soothing 16-bit 44.1 kHz WAV libraries with smart press + release acoustics. Click any row to audition.</p>
           </div>
           <div class="feel-filter" role="group" aria-label="Filter switches by feel">
-            <button type="button" class="feel-btn is-active" data-feel="all">All (10)</button>
-            <button type="button" class="feel-btn" data-feel="clicky">Clicky (3)</button>
+            <button type="button" class="feel-btn is-active" data-feel="all">All (11)</button>
+            <button type="button" class="feel-btn" data-feel="clicky">Clicky (4)</button>
             <button type="button" class="feel-btn" data-feel="soothing">Soothing (7)</button>
           </div>
         </div>
@@ -251,8 +256,19 @@
             <span class="ledger-action">Preview</span>
           </button>
 
-          <button type="button" class="ledger-row" data-profile="buckling_spring" data-feel="clicky">
+          <button type="button" class="ledger-row" data-profile="box_jade" data-feel="clicky">
             <span class="ledger-id">03</span>
+            <span class="ledger-title">
+              <span class="stem-badge stem-box_jade">+</span>
+              <strong>Kailh Box Jade</strong>
+            </span>
+            <span class="ledger-type">Clicky · 16 WAVs</span>
+            <span class="ledger-desc">Sharp click-bar actuation paired with genuine CC0 key-up return samples.</span>
+            <span class="ledger-action">Preview</span>
+          </button>
+
+          <button type="button" class="ledger-row" data-profile="buckling_spring" data-feel="clicky">
+            <span class="ledger-id">04</span>
             <span class="ledger-title">
               <span class="stem-badge stem-buckling_spring">+</span>
               <strong>IBM Buckling Spring</strong>
@@ -263,7 +279,7 @@
           </button>
 
           <button type="button" class="ledger-row" data-profile="red" data-feel="soothing">
-            <span class="ledger-id">04</span>
+            <span class="ledger-id">05</span>
             <span class="ledger-title">
               <span class="stem-badge stem-red">+</span>
               <strong>Cherry MX Red</strong>
@@ -274,7 +290,7 @@
           </button>
 
           <button type="button" class="ledger-row" data-profile="brown" data-feel="soothing">
-            <span class="ledger-id">05</span>
+            <span class="ledger-id">06</span>
             <span class="ledger-title">
               <span class="stem-badge stem-brown">+</span>
               <strong>Cherry MX Brown</strong>
@@ -285,7 +301,7 @@
           </button>
 
           <button type="button" class="ledger-row" data-profile="thock" data-feel="soothing">
-            <span class="ledger-id">06</span>
+            <span class="ledger-id">07</span>
             <span class="ledger-title">
               <span class="stem-badge stem-thock">+</span>
               <strong>Gateron Ink Black</strong>
@@ -296,18 +312,18 @@
           </button>
 
           <button type="button" class="ledger-row" data-profile="thocky" data-feel="soothing">
-            <span class="ledger-id">07</span>
+            <span class="ledger-id">08</span>
             <span class="ledger-title">
               <span class="stem-badge stem-thocky">+</span>
               <strong>Thocky (Lubed Black)</strong>
             </span>
-            <span class="ledger-type">Soothing Thocky · 9 WAVs</span>
-            <span class="ledger-desc">Deep lubed Gateron Black strokes with a stabilized Keychron K10 spacebar thud.</span>
+            <span class="ledger-type">Soothing Thocky · 16 WAVs</span>
+            <span class="ledger-desc">Deep lubed Gateron Black strokes with stabilized Keychron K10 press + release.</span>
             <span class="ledger-action">Preview</span>
           </button>
 
           <button type="button" class="ledger-row" data-profile="cream" data-feel="soothing">
-            <span class="ledger-id">08</span>
+            <span class="ledger-id">09</span>
             <span class="ledger-title">
               <span class="stem-badge stem-cream">+</span>
               <strong>NovelKeys Cream</strong>
@@ -318,7 +334,7 @@
           </button>
 
           <button type="button" class="ledger-row" data-profile="alpaca" data-feel="soothing">
-            <span class="ledger-id">09</span>
+            <span class="ledger-id">10</span>
             <span class="ledger-title">
               <span class="stem-badge stem-alpaca">+</span>
               <strong>Durock Alpaca</strong>
@@ -329,7 +345,7 @@
           </button>
 
           <button type="button" class="ledger-row" data-profile="holy_panda" data-feel="soothing">
-            <span class="ledger-id">10</span>
+            <span class="ledger-id">11</span>
             <span class="ledger-title">
               <span class="stem-badge stem-holy_panda">+</span>
               <strong>Drop Holy Panda</strong>
@@ -358,6 +374,9 @@
               </button>
               <button type="button" class="studio-tab" data-profile="box_navy">
                 <span class="stem-badge stem-box_navy stem-xs">+</span> Box Navy
+              </button>
+              <button type="button" class="studio-tab" data-profile="box_jade">
+                <span class="stem-badge stem-box_jade stem-xs">+</span> Box Jade
               </button>
               <button type="button" class="studio-tab" data-profile="buckling_spring">
                 <span class="stem-badge stem-buckling_spring stem-xs">+</span> Buckling
@@ -403,6 +422,7 @@
                   title="Red Esc Accent"
                 ></button>
               </div>
+              <button type="button" class="btn btn-sm btn-ghost is-active" id="release-toggle-btn" aria-pressed="true">Press + Release</button>
               <span class="mono-tag" id="tester-counter">0 KEYSTROKES</span>
               <button type="button" class="btn btn-sm btn-ghost" id="tester-reset-btn">Reset</button>
             </div>
@@ -523,7 +543,7 @@
             </div>
             <p class="price-summary">Full daily typing engine for macOS.</p>
             <ul class="price-list">
-              <li>All 10 built-in switch profiles (96 WAVs)</li>
+              <li>All 11 built-in switch profiles (119 WAVs)</li>
               <li>Custom WAV import &amp; per-key toggles</li>
               <li>Auto-update checks &amp; in-app changelog</li>
               <li>Full-Screen Key Test Studio</li>
@@ -559,9 +579,9 @@
             <h2>How to install on macOS</h2>
             <p class="section-note">Review these quick macOS security &amp; permission steps before downloading.</p>
           </div>
-          <a href="/downloads/VeloKeys-0.2.2.dmg" class="btn btn-primary" download>
-            Download VeloKeys-0.2.2.dmg
-            <span class="btn-meta" id="install-dmg-size">1.7 MB</span>
+          <a href="/downloads/VeloKeys-0.2.3.dmg" class="btn btn-primary" download>
+            Download VeloKeys-0.2.3.dmg
+            <span class="btn-meta" id="install-dmg-size">1.9 MB</span>
           </a>
         </div>
 
@@ -572,10 +592,10 @@
               <span class="cell-index">STEP 01 · MOUNT &amp; COPY</span>
               <h3>Drag VeloKeys into Applications</h3>
               <p>
-                Double-click <code>VeloKeys-0.2.2.dmg</code> to mount the disk image, then drag
+                Double-click <code>VeloKeys-0.2.3.dmg</code> to mount the disk image, then drag
                 <strong>VeloKeys.app</strong> onto the <strong>Applications</strong> folder shortcut.
               </p>
-              <a href="/downloads/VeloKeys-0.2.2.dmg" class="btn btn-primary btn-sm" download>Download VeloKeys-0.2.2.dmg</a>
+              <a href="/downloads/VeloKeys-0.2.3.dmg" class="btn btn-primary btn-sm" download>Download VeloKeys-0.2.3.dmg</a>
             </div>
 
             <div class="mock-frame" aria-label="macOS DMG installer window mockup">
@@ -747,7 +767,7 @@
           </details>
           <details class="faq-item">
             <summary>How do I install from the .dmg?</summary>
-            <p>Open <code>VeloKeys-0.2.2.dmg</code>, drag <strong>VeloKeys.app</strong> into <strong>Applications</strong>, and open it. If macOS blocks first launch, click Done, then click <strong>Open Anyway</strong> under <strong>System Settings → Privacy &amp; Security</strong>.</p>
+            <p>Open <code>VeloKeys-0.2.3.dmg</code>, drag <strong>VeloKeys.app</strong> into <strong>Applications</strong>, and open it. If macOS blocks first launch, click Done, then click <strong>Open Anyway</strong> under <strong>System Settings → Privacy &amp; Security</strong>.</p>
           </details>
           <details class="faq-item">
             <summary>How do automatic updates work?</summary>
@@ -755,7 +775,7 @@
           </details>
           <details class="faq-item">
             <summary>Where do the bundled WAV samples come from?</summary>
-            <p>Bundled switch WAVs across all 10 clicky, thocky, and soothing profiles are adapted from MIT-licensed Mechvibes and tplai/kbsim packs plus CC0 Freesound recordings with full attribution inside the app bundle.</p>
+            <p>Bundled switch WAVs across all 11 clicky, thocky, and soothing profiles are adapted from MIT-licensed Mechvibes and tplai/kbsim packs plus CC0 Freesound recordings with full attribution inside the app bundle.</p>
           </details>
         </div>
       </div>
@@ -766,7 +786,7 @@
     <div class="container footer-inner">
       <div class="brand">
         <img src="/favicon.svg" alt="" class="brand-icon" width="20" height="20" />
-        <span>VeloKeys · v0.2.2</span>
+        <span>VeloKeys · v0.2.3</span>
       </div>
       <div class="footer-links">
         <a href="#tester">Tester</a>

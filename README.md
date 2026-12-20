@@ -8,11 +8,12 @@ This repository hosts the VeloKeys website, interactive browser Key Test Studio,
 
 ## Switch Profiles Included
 
-VeloKeys comes ready out of the box with **96 audio samples** across ten clicky and soothing switch profiles:
+VeloKeys comes ready out of the box with **119 audio samples** across eleven clicky and soothing switch profiles (including paired key-press and key-release acoustics):
 
 **Clicky**
 - **Cherry MX Blue** — Crisp, bright clicky snap
 - **Kailh Box Navy** — Heavy click-bar snap
+- **Kailh Box Jade** — Sharp click-bar snap with crisp key-up return
 - **IBM Buckling Spring** — Classic metallic Model M click
 
 **Soothing & Tactile**
@@ -44,7 +45,7 @@ Each profile includes tailored variations for regular keys alongside dedicated s
 ## How to Install (macOS 13+)
 
 1. **Download & Copy**  
-   Download `VeloKeys-0.2.2.dmg` (available in `downloads/VeloKeys-0.2.2.dmg` or from the website) and drag **VeloKeys.app** into **Applications**.
+   Download `VeloKeys-0.2.3.dmg` (available in `downloads/VeloKeys-0.2.3.dmg` or from the website) and drag **VeloKeys.app** into **Applications**.
 2. **Allow First Launch**  
    Open **VeloKeys.app** from Applications. If macOS displays an unverified-developer alert on first launch, click **Done**, open **System Settings → Privacy & Security**, scroll to **Security**, and click **Open Anyway**.
 3. **Enable Input Monitoring**  
@@ -54,4 +55,4 @@ Each profile includes tailored variations for regular keys alongside dedicated s
 
 ## Sound Credits
 
-Bundled mechanical switch recordings are adapted from MIT-licensed community packs (`hainguyents13/mechvibes`, `tplai/kbsim`) and CC0 Freesound recordings (`el_boss`, `Sadiquecat`).
+Bundled mechanical switch recordings are adapted from MIT-licensed community packs (`hainguyents13/mechvibes`, `tplai/kbsim`) and CC0 Freesound recordings (`el_boss`, `Sadiquecat`, `forfii`, `UberBosser`).

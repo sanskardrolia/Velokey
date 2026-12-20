@@ -10,6 +10,13 @@
       variations: 5,
       specials: ["space", "enter", "backspace"],
     },
+    box_jade: {
+      label: "Kailh Box Jade",
+      variations: 4,
+      specials: ["space", "enter", "backspace", "tab", "modifier"],
+      releaseVariations: 2,
+      releaseSpecials: ["space", "enter", "backspace", "tab", "modifier"],
+    },
     buckling_spring: {
       label: "IBM Buckling Spring",
       variations: 5,
@@ -34,6 +41,8 @@
       label: "Thocky (Lubed Black)",
       variations: 4,
       specials: ["space", "enter", "backspace", "tab", "modifier"],
+      releaseVariations: 2,
+      releaseSpecials: ["space", "enter", "backspace", "tab", "modifier"],
     },
     cream: {
       label: "NovelKeys Cream",
@@ -138,9 +147,11 @@
 
   let activeProfile = "blue";
   let soundEnabled = true;
+  let releaseEnabled = true;
   let volume = 0.75;
   let keystrokes = 0;
   let roundRobin = 0;
+  let releaseRoundRobin = 0;
   let audioCtx = null;
   let gainNode = null;
   const bufferCache = new Map();
@@ -178,8 +189,15 @@
     }
   }
 
-  function resolveWavPath(profile, category) {
+  function resolveWavPath(profile, category, phase = "press") {
     const spec = PROFILES[profile];
+    if (phase === "release" && spec.releaseVariations) {
+      if (category !== "normal" && spec.releaseSpecials && spec.releaseSpecials.includes(category)) {
+        return `/sounds/${profile}/${category}_up.wav`;
+      }
+      releaseRoundRobin = (releaseRoundRobin % spec.releaseVariations) + 1;
+      return `/sounds/${profile}/up_${releaseRoundRobin}.wav`;
+    }
     if (category !== "normal" && spec.specials.includes(category)) {
       return `/sounds/${profile}/${category}.wav`;
     }
@@ -196,16 +214,40 @@
     return promise;
   }
 
-  async function playSample(profile, category) {
+  async function playSample(profile, category, phase = "press") {
     if (!soundEnabled) return;
+    if (phase === "release" && !releaseEnabled) return;
     ensureAudio();
-    const url = resolveWavPath(profile, category);
+
+    const spec = PROFILES[profile];
+    const hasNativeRelease = phase === "release" && Boolean(spec.releaseVariations);
+    const url = resolveWavPath(profile, category, hasNativeRelease ? "release" : "press");
+
     try {
       const buffer = await loadBuffer(url);
       const src = audioCtx.createBufferSource();
       src.buffer = buffer;
-      src.connect(gainNode);
-      src.start();
+
+      if (phase === "release" && !hasNativeRelease) {
+        // Synthesize soft, damped spring-return release for packs without explicit release WAVs
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = "lowpass";
+        filter.frequency.value = 1850;
+        const env = audioCtx.createGain();
+        const now = audioCtx.currentTime;
+        env.gain.setValueAtTime(0.001, now);
+        env.gain.linearRampToValueAtTime(0.26, now + 0.004);
+        env.gain.exponentialRampToValueAtTime(0.001, now + 0.052);
+        src.playbackRate.value = 1.12;
+        src.connect(filter);
+        filter.connect(env);
+        env.connect(gainNode);
+        src.start(now, 0, 0.055);
+      } else {
+        src.playbackRate.value = 0.98 + Math.random() * 0.04;
+        src.connect(gainNode);
+        src.start();
+      }
     } catch {
       // Ignore decode interruptions before user gesture completes
     }
@@ -288,6 +330,16 @@
     testerCounter.textContent = "0 KEYSTROKES";
   });
 
+  const releaseToggleBtn = document.getElementById("release-toggle-btn");
+  if (releaseToggleBtn) {
+    releaseToggleBtn.addEventListener("click", () => {
+      releaseEnabled = !releaseEnabled;
+      releaseToggleBtn.classList.toggle("is-active", releaseEnabled);
+      releaseToggleBtn.setAttribute("aria-pressed", String(releaseEnabled));
+      releaseToggleBtn.textContent = releaseEnabled ? "Press + Release" : "Press Only";
+    });
+  }
+
   // Build 60% Interactive Keyboard inside Matte Unibody Chassis
   const boardEl = document.getElementById("keyboard-board");
   const chassisEl = document.createElement("div");
@@ -345,17 +397,20 @@
         }
       };
 
-      const pressUp = () => {
-        activePressed.delete(spec.code);
+      const pressUp = (shouldPlayRelease) => {
+        const wasPressed = activePressed.delete(spec.code);
         btn.classList.remove("is-pressed");
+        if (wasPressed && shouldPlayRelease) {
+          playSample(activeProfile, spec.cat, "release");
+        }
         if (activePressed.size === 0) {
           updateCutaway(spec.label, spec.cat, false);
         }
       };
 
       btn.addEventListener("pointerdown", pressDown);
-      btn.addEventListener("pointerup", pressUp);
-      btn.addEventListener("pointercancel", pressUp);
+      btn.addEventListener("pointerup", () => pressUp(true));
+      btn.addEventListener("pointercancel", () => pressUp(false));
       keyElements.set(spec.code, btn);
       rowEl.appendChild(btn);
     });
@@ -388,22 +443,53 @@
   window.addEventListener("keyup", (e) => {
     const spec = codeToSpec.get(e.code);
     if (!spec) return;
-    activePressed.delete(spec.code);
+    const wasPressed = activePressed.delete(spec.code);
     keyElements.get(spec.code)?.classList.remove("is-pressed");
+    if (wasPressed) {
+      playSample(activeProfile, spec.cat, "release");
+    }
     if (activePressed.size === 0) {
       updateCutaway(spec.label, spec.cat, false);
     }
   });
 
+  window.addEventListener("blur", () => {
+    activePressed.clear();
+    keyElements.forEach((el) => el.classList.remove("is-pressed"));
+  });
+
   // Changelog & Live Release Feed (/releases.json + GitHub Releases merge)
   const FALLBACK_RELEASES = [
+    {
+      version: "0.2.3",
+      title: "Kailh Box Jade & Smart Press + Release Acoustics",
+      date: "2026-12-20",
+      summary:
+        "Adds the CC0 Kailh Box Jade click-bar switch profile and pairs every keystroke with smart key-up release acoustics across the macOS app and web tester.",
+      downloadURL: "/downloads/VeloKeys-0.2.3.dmg",
+      releaseURL: "https://github.com/sanskardrolia/Velokey/releases/tag/v0.2.3",
+      changes: [
+        {
+          kind: "added",
+          text: "Kailh Box Jade switch profile with dedicated press and release click-bar WAVs (119 total WAVs across 11 profiles)",
+        },
+        {
+          kind: "added",
+          text: "Smart press + release sound pairing: plays native key-up WAVs (Box Jade & Thocky) or damped spring-return buffers for all other profiles, with orphan-release protection",
+        },
+        {
+          kind: "added",
+          text: "Play Key Release toggle in Settings → Keys, Key Test Studio, and Website Browser Tester",
+        },
+      ],
+    },
     {
       version: "0.2.2",
       title: "Unibody 60% Keyboard & Blue Accent Keycap",
       date: "2026-12-20",
       summary:
         "Introduces the sculpted matte unibody 60% keyboard layout in both the macOS app and browser studio, with a new Cobalt Blue Esc keycap accent and Red/Blue switcher.",
-      downloadURL: "/downloads/VeloKeys-0.2.2.dmg",
+      downloadURL: "https://github.com/sanskardrolia/Velokey/releases/download/v0.2.2/VeloKeys-0.2.2.dmg",
       releaseURL: "https://github.com/sanskardrolia/Velokey/releases/tag/v0.2.2",
       changes: [
         {
