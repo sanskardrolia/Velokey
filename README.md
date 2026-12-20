@@ -32,7 +32,7 @@ Each profile includes tailored variations for regular keys alongside dedicated s
 ## Features
 
 - **Menu Bar Control** — Toggle sounds on or off, adjust independent output volume (`0%–100%`), preview switches, and switch profiles in one click without cluttering your Dock.
-- **Full-Screen Key Test Studio** — Audition switches on a 60% interactive keyboard with a live animated switch cutaway diagram (`FIG.1`) showing key travel and spring compression.
+- **Full-Screen Key Test Studio & WPM Typing Test** — Audition switches on a sculpted unibody 60% keyboard with a live animated switch cutaway (`FIG.1`), or run a built-in Typing Test measuring live WPM and accuracy.
 - **Custom WAV Support** — Import your own `.wav` samples in **Settings → Sound Library** and assign them to any switch profile or key role.
 - **Per-Key Controls** — Enable or mute individual key groups (Space, Enter, Backspace, Tab, Escape, Modifiers, Arrows, Function keys) and choose whether held keys repeat sounds.
 - **Themes** — Switch cleanly between **Light**, **Dark**, or **Auto** (matching your Mac's appearance).
@@ -45,7 +45,7 @@ Each profile includes tailored variations for regular keys alongside dedicated s
 ## How to Install (macOS 13+)
 
 1. **Download & Copy**  
-   Download `VeloKeys-0.2.3.dmg` (available in `downloads/VeloKeys-0.2.3.dmg` or from the website) and drag **VeloKeys.app** into **Applications**.
+   Download `VeloKeys-0.2.4.dmg` (available in `downloads/VeloKeys-0.2.4.dmg` or from the website) and drag **VeloKeys.app** into **Applications**.
 2. **Allow First Launch**  
    Open **VeloKeys.app** from Applications. If macOS displays an unverified-developer alert on first launch, click **Done**, open **System Settings → Privacy & Security**, scroll to **Security**, and click **Open Anyway**.
 3. **Enable Input Monitoring**  

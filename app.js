@@ -394,6 +394,11 @@
           testerCounter.textContent = `${keystrokes} KEYSTROKES`;
           updateCutaway(spec.label, spec.cat, true);
           playSample(activeProfile, spec.cat);
+          if (studioMode === "typing") {
+            if (spec.code === "Backspace") typingBackspace();
+            else if (spec.code === "Space") typingTypeChar(" ");
+            else if (spec.label.length === 1) typingTypeChar(spec.label);
+          }
         }
       };
 
@@ -420,6 +425,139 @@
 
   boardEl.appendChild(chassisEl);
 
+  // Typing Test (WPM) inside Browser Key Test Studio
+  const TYPING_PROMPTS = [
+    "Mechanical switches turn everyday writing into a calm tactile rhythm that keeps focus steady across long coding sessions.",
+    "Deep lubed linear thock paired with a crisp click bar lets you feel every spacebar return without glancing down.",
+    "Fast keystrokes flow effortlessly when press and release acoustics respond instantaneously inside a clean matte chassis.",
+    "Good tools stay quiet in the background while delivering responsive audio feedback tailored to every modifier and letter key.",
+    "Switch between clicky Jade and soothing Thocky profiles on the fly to compare typing cadence and real words per minute.",
+  ];
+
+  let studioMode = "keytest";
+  let typingPromptIndex = 0;
+  let typingTyped = "";
+  let typingTotalKeys = 0;
+  let typingCorrectKeys = 0;
+  let typingStartTime = null;
+  let typingEndTime = null;
+  let typingTimer = null;
+
+  const typingPanel = document.getElementById("typing-panel");
+  const typingPromptEl = document.getElementById("typing-prompt");
+  const typingWpmEl = document.getElementById("typing-wpm");
+  const typingAccEl = document.getElementById("typing-acc");
+  const typingTimeEl = document.getElementById("typing-time");
+  const typingCompleteBadge = document.getElementById("typing-complete-badge");
+
+  function renderTypingTest() {
+    if (!typingPromptEl) return;
+    const prompt = TYPING_PROMPTS[typingPromptIndex];
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < prompt.length; i++) {
+      const span = document.createElement("span");
+      span.textContent = prompt[i];
+      if (i < typingTyped.length) {
+        span.className = typingTyped[i] === prompt[i] ? "is-correct" : "is-wrong";
+      } else if (i === typingTyped.length) {
+        span.className = "is-current";
+      }
+      frag.appendChild(span);
+    }
+    typingPromptEl.innerHTML = "";
+    typingPromptEl.appendChild(frag);
+    updateTypingMetrics();
+  }
+
+  function updateTypingMetrics() {
+    if (!typingWpmEl) return;
+    const prompt = TYPING_PROMPTS[typingPromptIndex];
+    const elapsedSec = typingStartTime
+      ? Math.max(0, ((typingEndTime || performance.now()) - typingStartTime) / 1000)
+      : 0;
+    let matchedChars = 0;
+    for (let i = 0; i < typingTyped.length; i++) {
+      if (typingTyped[i] === prompt[i]) matchedChars += 1;
+    }
+    const wpm =
+      typingStartTime && elapsedSec >= 0.35
+        ? Math.round((matchedChars / 5) / (elapsedSec / 60))
+        : 0;
+    const acc =
+      typingTotalKeys > 0
+        ? Math.min(100, Math.max(0, Math.round((typingCorrectKeys / typingTotalKeys) * 100)))
+        : 100;
+
+    typingWpmEl.textContent = String(wpm);
+    typingAccEl.textContent = `${acc}%`;
+    typingTimeEl.textContent = `${elapsedSec.toFixed(1)}s`;
+    if (typingCompleteBadge) {
+      typingCompleteBadge.hidden = !(typingTyped.length >= prompt.length);
+    }
+  }
+
+  function resetTypingTest(advancePrompt = false) {
+    if (typingTimer) {
+      clearInterval(typingTimer);
+      typingTimer = null;
+    }
+    if (advancePrompt) {
+      typingPromptIndex = (typingPromptIndex + 1) % TYPING_PROMPTS.length;
+    }
+    typingTyped = "";
+    typingTotalKeys = 0;
+    typingCorrectKeys = 0;
+    typingStartTime = null;
+    typingEndTime = null;
+    renderTypingTest();
+  }
+
+  function typingTypeChar(ch) {
+    const prompt = TYPING_PROMPTS[typingPromptIndex];
+    if (typingTyped.length >= prompt.length) return;
+    if (!typingStartTime) {
+      typingStartTime = performance.now();
+      typingTimer = setInterval(updateTypingMetrics, 200);
+    }
+    const expected = prompt[typingTyped.length];
+    typingTyped += ch;
+    typingTotalKeys += 1;
+    if (ch === expected) typingCorrectKeys += 1;
+
+    if (typingTyped.length >= prompt.length) {
+      typingEndTime = performance.now();
+      if (typingTimer) {
+        clearInterval(typingTimer);
+        typingTimer = null;
+      }
+    }
+    renderTypingTest();
+  }
+
+  function typingBackspace() {
+    const prompt = TYPING_PROMPTS[typingPromptIndex];
+    if (typingTyped.length >= prompt.length || typingTyped.length === 0) return;
+    typingTyped = typingTyped.slice(0, -1);
+    renderTypingTest();
+  }
+
+  document.querySelectorAll("[data-studio-mode]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      studioMode = btn.dataset.studioMode || "keytest";
+      document.querySelectorAll("[data-studio-mode]").forEach((b) => {
+        b.classList.toggle("is-active", b === btn);
+      });
+      if (typingPanel) {
+        typingPanel.hidden = studioMode !== "typing";
+      }
+      renderTypingTest();
+    });
+  });
+
+  document.getElementById("typing-restart-btn")?.addEventListener("click", () => resetTypingTest(false));
+  document.getElementById("typing-next-btn")?.addEventListener("click", () => resetTypingTest(true));
+  renderTypingTest();
+
   // Physical Keyboard Support across the page (skipping interactive form controls)
   window.addEventListener("keydown", (e) => {
     if (e.metaKey || e.ctrlKey) return;
@@ -438,6 +576,17 @@
     testerCounter.textContent = `${keystrokes} KEYSTROKES`;
     updateCutaway(spec.label, spec.cat, true);
     playSample(activeProfile, spec.cat);
+
+    if (studioMode === "typing") {
+      if (e.code === "Backspace") {
+        e.preventDefault();
+        typingBackspace();
+      } else if (e.code === "Enter" && typingTyped.length >= TYPING_PROMPTS[typingPromptIndex].length) {
+        resetTypingTest(true);
+      } else if (e.key && e.key.length === 1) {
+        typingTypeChar(e.key);
+      }
+    }
   });
 
   window.addEventListener("keyup", (e) => {
@@ -458,15 +607,34 @@
     keyElements.forEach((el) => el.classList.remove("is-pressed"));
   });
 
-  // Changelog & Live Release Feed (/releases.json + GitHub Releases merge)
+  // Changelog & Live Release Feed (Concise Landing View: latest 3 releases with collapsible highlights)
   const FALLBACK_RELEASES = [
+    {
+      version: "0.2.4",
+      title: "Typing Test (WPM) in App & Web",
+      date: "2026-12-20",
+      summary:
+        "Adds a built-in Typing Test (live WPM, accuracy %, and timer) inside Key Test Studio in both the macOS app and web tester, with a cleaner concise Changelog.",
+      downloadURL: "/downloads/VeloKeys-0.2.4.dmg",
+      releaseURL: "https://github.com/sanskardrolia/Velokey/releases/tag/v0.2.4",
+      changes: [
+        {
+          kind: "added",
+          text: "Typing Test (WPM) mode inside Key Test Studio in both VeloKeys.app and the website tester",
+        },
+        {
+          kind: "improved",
+          text: "Streamlined the landing page Changelog into compact release rows with expandable highlights",
+        },
+      ],
+    },
     {
       version: "0.2.3",
       title: "Kailh Box Jade & Smart Press + Release Acoustics",
       date: "2026-12-20",
       summary:
-        "Adds the CC0 Kailh Box Jade click-bar switch profile and pairs every keystroke with smart key-up release acoustics across the macOS app and web tester.",
-      downloadURL: "/downloads/VeloKeys-0.2.3.dmg",
+        "Adds the CC0 Kailh Box Jade click-bar switch profile, smart key-up release acoustics, and direct 2-column Menu Bar switch selection.",
+      downloadURL: "https://github.com/sanskardrolia/Velokey/releases/download/v0.2.3/VeloKeys-0.2.3.dmg",
       releaseURL: "https://github.com/sanskardrolia/Velokey/releases/tag/v0.2.3",
       changes: [
         {
@@ -475,11 +643,7 @@
         },
         {
           kind: "added",
-          text: "Smart press + release sound pairing: plays native key-up WAVs (Box Jade & Thocky) or damped spring-return buffers for all other profiles, with orphan-release protection",
-        },
-        {
-          kind: "added",
-          text: "Play Key Release toggle in Settings → Keys, Key Test Studio, and Website Browser Tester",
+          text: "Smart press + release sound pairing across all 11 switches and quick 2-column Menu Bar switch grid",
         },
       ],
     },
@@ -488,107 +652,24 @@
       title: "Unibody 60% Keyboard & Blue Accent Keycap",
       date: "2026-12-20",
       summary:
-        "Introduces the sculpted matte unibody 60% keyboard layout in both the macOS app and browser studio, with a new Cobalt Blue Esc keycap accent and Red/Blue switcher.",
+        "Introduces the sculpted matte unibody 60% keyboard layout with a Cobalt Blue Esc keycap accent and Blue/Red switcher.",
       downloadURL: "https://github.com/sanskardrolia/Velokey/releases/download/v0.2.2/VeloKeys-0.2.2.dmg",
       releaseURL: "https://github.com/sanskardrolia/Velokey/releases/tag/v0.2.2",
       changes: [
         {
           kind: "added",
-          text: "Cobalt Blue (#2563EB) keycap accent default with an inline Blue / Red accent switcher in Key Test Studio",
+          text: "Cobalt Blue (#2563EB) keycap accent default with inline Blue / Red accent switcher",
         },
         {
           kind: "improved",
-          text: "Matte unibody 60% keyboard chassis with sculpted two-tone keycaps, top-left legends, and minimalist spacebar across macOS and web",
-        },
-      ],
-    },
-    {
-      version: "0.2.1",
-      title: "Thocky Lubed Linear Pack & Menu Bar Polish",
-      date: "2026-12-20",
-      summary:
-        "Adds a new CC0 Thocky switch profile (lubed Gateron Black + Keychron K10 spacebar) and auto-dismisses the menu bar popover when opening app windows.",
-      downloadURL: "https://github.com/sanskardrolia/Velokey/releases/download/v0.2.1/VeloKeys-0.2.1.dmg",
-      releaseURL: "https://github.com/sanskardrolia/Velokey/releases/tag/v0.2.1",
-      changes: [
-        {
-          kind: "added",
-          text: "Thocky (Lubed Black) switch profile with deep Gateron Black keystrokes and Keychron K10 spacebar thud (96 total WAVs across 10 profiles)",
-        },
-        {
-          kind: "added",
-          text: "Inline Auto-Update status row and quick Check toggle directly inside the Menu Bar popover",
-        },
-        {
-          kind: "fixed",
-          text: "Menu Bar popover now closes cleanly and raises the target window when opening Updates & Changelog, Settings, or Key Test Studio",
-        },
-      ],
-    },
-    {
-      version: "0.2.0",
-      title: "Auto-Update, Changelog & 5 New Switch Packs",
-      date: "2026-12-17",
-      summary:
-        "Adds native auto-update checks with one-click DMG installation, an in-app and web Changelog, and 5 new MIT-licensed clicky and soothing switch packs.",
-      downloadURL: "https://github.com/sanskardrolia/Velokey/releases/download/v0.2.0/VeloKeys-0.2.0.dmg",
-      releaseURL: "https://github.com/sanskardrolia/Velokey/releases/tag/v0.2.0",
-      changes: [
-        {
-          kind: "added",
-          text: "Automatic update checker with background schedule, live download progress, and Install & Relaunch",
-        },
-        {
-          kind: "added",
-          text: "In-app Updates & Changelog window and Settings tab with direct Open on Web option",
-        },
-        {
-          kind: "added",
-          text: "Website Changelog section and JSON release feed synced with GitHub Releases",
-        },
-        {
-          kind: "added",
-          text: "5 new switch packs across Clicky (Kailh Box Navy, IBM Buckling Spring) and Soothing (NovelKeys Cream, Durock Alpaca, Drop Holy Panda)",
-        },
-        {
-          kind: "improved",
-          text: "Grouped Clicky and Soothing switch sections in the Menu Bar popover and scrollable Key Test Studio tabs",
-        },
-      ],
-    },
-    {
-      version: "0.1.0",
-      title: "Initial Release",
-      date: "2026-12-08",
-      summary:
-        "Lightweight macOS menu bar keyboard acoustics with 4 switch profiles, full-screen Key Test Studio, and listen-only privacy.",
-      downloadURL: "https://github.com/sanskardrolia/Velokey/releases/download/v0.1.0/VeloKeys-0.1.0.dmg",
-      releaseURL: "https://github.com/sanskardrolia/Velokey/releases/tag/v0.1.0",
-      changes: [
-        {
-          kind: "added",
-          text: "Cherry MX Blue, Cherry MX Red, Cherry MX Brown, and Gateron Ink Black (Thock) switch profiles",
-        },
-        {
-          kind: "added",
-          text: "Preloaded 24-voice AVAudioEngine pool with zero-lag 44.1 kHz mono PCM playback",
-        },
-        {
-          kind: "added",
-          text: "Listen-only CGEventTap input monitoring with per-key role filters and auto-repeat control",
-        },
-        {
-          kind: "added",
-          text: "Full-Screen Key Test Studio with live spring cutaway diagram and solid Light (#F6F6F3) / Dark (#232323) themes",
+          text: "Matte unibody 60% keyboard chassis with sculpted two-tone keycaps across macOS and web",
         },
       ],
     },
   ];
 
   const changelogListEl = document.getElementById("changelog-list");
-  const changelogStatusEl = document.getElementById("changelog-sync-status");
   let loadedReleases = FALLBACK_RELEASES.slice();
-  let activeChangeFilter = "all";
 
   function parseGitHubMarkdown(body) {
     let kind = "added";
@@ -641,12 +722,8 @@
     if (!changelogListEl) return;
     changelogListEl.innerHTML = "";
 
-    loadedReleases.forEach((release, idx) => {
-      const visibleChanges = (release.changes || []).filter(
-        (c) => activeChangeFilter === "all" || c.kind === activeChangeFilter
-      );
-      if (activeChangeFilter !== "all" && visibleChanges.length === 0) return;
-
+    loadedReleases.slice(0, 3).forEach((release, idx) => {
+      const changes = release.changes || [];
       const article = document.createElement("article");
       article.className = "release-entry";
 
@@ -680,7 +757,7 @@
 
       if (release.downloadURL) {
         const dl = document.createElement("a");
-        dl.href = release.downloadURL;
+        dl.href = idx === 0 ? `/downloads/VeloKeys-${release.version}.dmg` : release.downloadURL;
         dl.className = "btn btn-sm btn-ghost";
         dl.textContent = `VeloKeys-${release.version}.dmg ↓`;
         dl.setAttribute("download", "");
@@ -713,10 +790,16 @@
         article.appendChild(summary);
       }
 
-      if (visibleChanges.length > 0) {
+      if (changes.length > 0) {
+        const details = document.createElement("details");
+        details.className = "release-details";
+        const sum = document.createElement("summary");
+        sum.textContent = `Highlights (${changes.length})`;
+        details.appendChild(sum);
+
         const list = document.createElement("ul");
         list.className = "release-changes";
-        visibleChanges.forEach((item) => {
+        changes.forEach((item) => {
           const li = document.createElement("li");
           li.className = "release-change-item";
 
@@ -731,22 +814,13 @@
           li.appendChild(text);
           list.appendChild(li);
         });
-        article.appendChild(list);
+        details.appendChild(list);
+        article.appendChild(details);
       }
 
       changelogListEl.appendChild(article);
     });
   }
-
-  document.querySelectorAll(".changelog-filter-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      activeChangeFilter = btn.dataset.changeFilter || "all";
-      document.querySelectorAll(".changelog-filter-btn").forEach((b) => {
-        b.classList.toggle("is-active", b === btn);
-      });
-      renderChangelog();
-    });
-  });
 
   async function hydrateChangelog() {
     renderChangelog();
@@ -756,7 +830,6 @@
         const manifest = await localRes.json();
         if (Array.isArray(manifest.releases) && manifest.releases.length) {
           loadedReleases = mergeReleases(manifest.releases, loadedReleases);
-          if (changelogStatusEl) changelogStatusEl.textContent = "WEB FEED · SYNCED";
           renderChangelog();
         }
       }
@@ -765,7 +838,7 @@
     }
 
     try {
-      const ghRes = await fetch("https://api.github.com/repos/sanskardrolia/Velokey/releases?per_page=10", {
+      const ghRes = await fetch("https://api.github.com/repos/sanskardrolia/Velokey/releases?per_page=5", {
         headers: { Accept: "application/vnd.github+json" },
       });
       if (ghRes.ok) {
@@ -788,7 +861,6 @@
           });
         if (normalized.length) {
           loadedReleases = mergeReleases(normalized, loadedReleases);
-          if (changelogStatusEl) changelogStatusEl.textContent = "GITHUB RELEASES · LIVE";
           renderChangelog();
         }
       }

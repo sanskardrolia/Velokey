@@ -1,8 +1,26 @@
 {
   "appName": "VeloKeys",
-  "latestVersion": "0.2.3",
+  "latestVersion": "0.2.4",
   "releasesURL": "https://github.com/sanskardrolia/Velokey/releases",
   "releases": [
+    {
+      "version": "0.2.4",
+      "title": "Typing Test (WPM) in App & Web",
+      "date": "2026-12-20",
+      "summary": "Adds a built-in Typing Test (live WPM, accuracy %, and timer) inside Key Test Studio in both the macOS app and web tester, with a cleaner concise Changelog.",
+      "downloadURL": "https://github.com/sanskardrolia/Velokey/releases/download/v0.2.4/VeloKeys-0.2.4.dmg",
+      "releaseURL": "https://github.com/sanskardrolia/Velokey/releases/tag/v0.2.4",
+      "changes": [
+        {
+          "kind": "added",
+          "text": "Typing Test (WPM) mode inside Key Test Studio with live WPM, accuracy %, timer, and prompt switching across VeloKeys.app and web"
+        },
+        {
+          "kind": "improved",
+          "text": "Streamlined landing page Changelog into compact release rows with expandable highlights"
+        }
+      ]
+    },
     {
       "version": "0.2.3",
       "title": "Kailh Box Jade & Smart Press + Release Acoustics",

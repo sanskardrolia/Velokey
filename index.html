@@ -63,7 +63,7 @@
           <div class="hero-cta">
             <a href="#install" class="btn btn-primary btn-lg">
               Download VeloKeys
-              <span class="btn-meta">v0.2.3 ↓</span>
+              <span class="btn-meta">v0.2.4 ↓</span>
             </a>
             <a href="#tester" class="btn btn-ghost btn-lg">Open Browser Tester ↓</a>
           </div>
@@ -210,7 +210,7 @@
               </a>
               <a href="#changelog" class="popover-action-row">
                 <span>Updates &amp; Changelog…</span>
-                <span class="action-hint">v0.2.3</span>
+                <span class="action-hint">v0.2.4</span>
               </a>
             </div>
           </div>
@@ -362,11 +362,43 @@
     <section id="tester" class="section border-top">
       <div class="container">
         <div class="section-header-row">
-          <h2>Key Test Studio</h2>
-          <p class="section-note">Click any keycap or type on your keyboard to test real WAV samples.</p>
+          <div>
+            <h2>Key Test Studio</h2>
+            <p class="section-note">Switch between Free Key Test and live WPM Typing Test with real WAV acoustics.</p>
+          </div>
+          <div class="feel-filter" role="group" aria-label="Studio mode">
+            <button type="button" class="studio-mode-btn is-active" data-studio-mode="keytest">Key Test</button>
+            <button type="button" class="studio-mode-btn" data-studio-mode="typing">Typing Test (WPM)</button>
+          </div>
         </div>
 
         <div class="studio-shell">
+          <div class="typing-panel" id="typing-panel" hidden>
+            <div class="typing-panel-head">
+              <div class="typing-metrics">
+                <div class="typing-metric">
+                  <span class="mono-tag">WPM</span>
+                  <strong id="typing-wpm">0</strong>
+                </div>
+                <div class="typing-metric">
+                  <span class="mono-tag">ACC</span>
+                  <strong id="typing-acc">100%</strong>
+                </div>
+                <div class="typing-metric">
+                  <span class="mono-tag">TIME</span>
+                  <strong id="typing-time">0.0s</strong>
+                </div>
+                <span class="mono-tag typing-complete-badge" id="typing-complete-badge" hidden>COMPLETE</span>
+              </div>
+
+              <div class="typing-controls">
+                <button type="button" class="btn btn-sm btn-ghost" id="typing-restart-btn">Restart</button>
+                <button type="button" class="btn btn-sm btn-ghost" id="typing-next-btn">New Text</button>
+              </div>
+            </div>
+
+            <div class="typing-prompt" id="typing-prompt" aria-live="off"></div>
+          </div>
           <div class="studio-toolbar">
             <div class="studio-profiles" role="tablist" aria-label="Switch profile">
               <button type="button" class="studio-tab is-active" data-profile="blue">
@@ -545,6 +577,7 @@
             <ul class="price-list">
               <li>All 11 built-in switch profiles (119 WAVs)</li>
               <li>Custom WAV import &amp; per-key toggles</li>
+              <li>Key Test Studio &amp; built-in WPM Typing Test</li>
               <li>Auto-update checks &amp; in-app changelog</li>
               <li>Full-Screen Key Test Studio</li>
               <li>Light (#F6F6F3) &amp; Dark (#232323) modes</li>
@@ -579,8 +612,8 @@
             <h2>How to install on macOS</h2>
             <p class="section-note">Review these quick macOS security &amp; permission steps before downloading.</p>
           </div>
-          <a href="/downloads/VeloKeys-0.2.3.dmg" class="btn btn-primary" download>
-            Download VeloKeys-0.2.3.dmg
+          <a href="/downloads/VeloKeys-0.2.4.dmg" class="btn btn-primary" download>
+            Download VeloKeys-0.2.4.dmg
             <span class="btn-meta" id="install-dmg-size">1.9 MB</span>
           </a>
         </div>
@@ -592,10 +625,10 @@
               <span class="cell-index">STEP 01 · MOUNT &amp; COPY</span>
               <h3>Drag VeloKeys into Applications</h3>
               <p>
-                Double-click <code>VeloKeys-0.2.3.dmg</code> to mount the disk image, then drag
+                Double-click <code>VeloKeys-0.2.4.dmg</code> to mount the disk image, then drag
                 <strong>VeloKeys.app</strong> onto the <strong>Applications</strong> folder shortcut.
               </p>
-              <a href="/downloads/VeloKeys-0.2.3.dmg" class="btn btn-primary btn-sm" download>Download VeloKeys-0.2.3.dmg</a>
+              <a href="/downloads/VeloKeys-0.2.4.dmg" class="btn btn-primary btn-sm" download>Download VeloKeys-0.2.4.dmg</a>
             </div>
 
             <div class="mock-frame" aria-label="macOS DMG installer window mockup">
@@ -708,40 +741,20 @@
       </div>
     </section>
 
-    <!-- Changelog & Auto-Update -->
+    <!-- Changelog (Compact Summary) -->
     <section id="changelog" class="section border-top">
       <div class="container">
         <div class="section-header-row">
           <div>
-            <h2>Changelog &amp; Releases</h2>
-            <p class="section-note">Synced across the macOS app (Updates &amp; Changelog), GitHub Releases, and the web.</p>
+            <h2>Changelog</h2>
+            <p class="section-note">Recent releases synced with the in-app Updates &amp; Changelog view.</p>
           </div>
-          <div class="changelog-controls">
-            <div class="feel-filter" role="group" aria-label="Filter changelog items">
-              <button type="button" class="changelog-filter-btn is-active" data-change-filter="all">All</button>
-              <button type="button" class="changelog-filter-btn" data-change-filter="added">Added</button>
-              <button type="button" class="changelog-filter-btn" data-change-filter="improved">Improved</button>
-              <button type="button" class="changelog-filter-btn" data-change-filter="fixed">Fixed</button>
-            </div>
-            <a
-              href="https://github.com/sanskardrolia/Velokey/releases"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-sm btn-ghost"
-            >GitHub Releases ↗</a>
-          </div>
-        </div>
-
-        <div class="autoupdate-callout">
-          <div>
-            <span class="cell-index" style="margin-bottom: 4px;">IN-APP AUTO-UPDATE</span>
-            <p class="autoupdate-copy">
-              Turn on <strong>Check for updates automatically</strong> (and optional auto-download) under
-              <strong>Settings → Updates</strong> or <strong>Updates &amp; Changelog…</strong> in the menu bar to install
-              new <code>.dmg</code> releases with one click.
-            </p>
-          </div>
-          <span class="mono-tag" id="changelog-sync-status">LOCAL MANIFEST</span>
+          <a
+            href="https://github.com/sanskardrolia/Velokey/releases"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-sm btn-ghost"
+          >All Releases ↗</a>
         </div>
 
         <div class="changelog-list" id="changelog-list"></div>
@@ -767,7 +780,7 @@
           </details>
           <details class="faq-item">
             <summary>How do I install from the .dmg?</summary>
-            <p>Open <code>VeloKeys-0.2.3.dmg</code>, drag <strong>VeloKeys.app</strong> into <strong>Applications</strong>, and open it. If macOS blocks first launch, click Done, then click <strong>Open Anyway</strong> under <strong>System Settings → Privacy &amp; Security</strong>.</p>
+            <p>Open <code>VeloKeys-0.2.4.dmg</code>, drag <strong>VeloKeys.app</strong> into <strong>Applications</strong>, and open it. If macOS blocks first launch, click Done, then click <strong>Open Anyway</strong> under <strong>System Settings → Privacy &amp; Security</strong>.</p>
           </details>
           <details class="faq-item">
             <summary>How do automatic updates work?</summary>
@@ -786,7 +799,7 @@
     <div class="container footer-inner">
       <div class="brand">
         <img src="/favicon.svg" alt="" class="brand-icon" width="20" height="20" />
-        <span>VeloKeys · v0.2.3</span>
+        <span>VeloKeys · v0.2.4</span>
       </div>
       <div class="footer-links">
         <a href="#tester">Tester</a>
