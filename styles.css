@@ -764,47 +764,120 @@ code {
 
 .keyboard-board {
   display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 18px;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
   background: var(--bg);
   overflow-x: auto;
+}
+
+.kb-chassis {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+  width: 100%;
+  min-width: 670px;
+  border-radius: 16px;
+  background: #1A1B1F;
+  border: 1px solid rgba(0, 0, 0, 0.28);
+}
+
+:root[data-theme="dark"] .kb-chassis {
+  border-color: rgba(255, 255, 255, 0.11);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="auto"] .kb-chassis {
+    border-color: rgba(255, 255, 255, 0.11);
+  }
 }
 
 .kb-row {
   display: flex;
   gap: 6px;
-  min-width: 650px;
 }
 
 .keycap {
+  position: relative;
   height: 44px;
-  border-radius: 6px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--text);
-  font-family: var(--mono);
-  font-size: 0.75rem;
+  padding: 6px 8px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #353840;
+  color: rgba(255, 255, 255, 0.90);
+  font-family: var(--sans);
+  font-size: 0.74rem;
   font-weight: 500;
+  letter-spacing: -0.01em;
   cursor: pointer;
   display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 2px 0 var(--border);
+  align-items: flex-start;
+  justify-content: flex-start;
+  box-shadow: 0 3.5px 0 #121317;
   user-select: none;
-  transition: transform 80ms ease-out, border-color 90ms ease, color 90ms ease;
+  transition: transform 80ms ease-out, border-color 90ms ease, color 90ms ease, background-color 90ms ease, box-shadow 80ms ease-out;
+}
+
+.keycap:hover {
+  background: #3C3F48;
+  border-color: rgba(255, 255, 255, 0.16);
 }
 
 .keycap.is-muted {
-  background: var(--surface-subtle);
-  color: var(--text-secondary);
+  background: #2A2C32;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 0.69rem;
+}
+
+.keycap.is-muted:hover {
+  background: #31333A;
+}
+
+.keycap.is-esc {
+  background: #D4352B;
+  color: #FFFFFF;
+  font-weight: 700;
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 3.5px 0 #8F2019;
+}
+
+.keycap.is-esc:hover {
+  background: #DF3D32;
+}
+
+.keycap.is-space {
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 9px;
+}
+
+.keycap-space-bar {
+  width: 46px;
+  height: 2px;
+  border-radius: 1px;
+  background: rgba(255, 255, 255, 0.18);
+  pointer-events: none;
+  transition: background-color 90ms ease;
 }
 
 .keycap.is-pressed {
-  transform: translateY(2px) scale(0.97);
+  transform: translateY(2.5px);
+  background: #40434C;
   border-color: var(--accent);
   color: var(--accent);
-  box-shadow: none;
+  box-shadow: 0 1px 0 #121317;
+}
+
+.keycap.is-esc.is-pressed {
+  background: #E54237;
+  border-color: rgba(255, 255, 255, 0.78);
+  color: #FFFFFF;
+  box-shadow: 0 1px 0 #8F2019;
+}
+
+.keycap.is-space.is-pressed .keycap-space-bar {
+  background: var(--accent);
 }
 
 /* Switch Cutaway */

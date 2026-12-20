@@ -54,20 +54,20 @@
 
   const KEYBOARD_ROWS = [
     [
-      { code: "Escape", label: "esc", w: 1, muted: true, cat: "escape" },
-      { code: "Digit1", label: "1", w: 1, muted: true, cat: "normal" },
-      { code: "Digit2", label: "2", w: 1, muted: true, cat: "normal" },
-      { code: "Digit3", label: "3", w: 1, muted: true, cat: "normal" },
-      { code: "Digit4", label: "4", w: 1, muted: true, cat: "normal" },
-      { code: "Digit5", label: "5", w: 1, muted: true, cat: "normal" },
-      { code: "Digit6", label: "6", w: 1, muted: true, cat: "normal" },
-      { code: "Digit7", label: "7", w: 1, muted: true, cat: "normal" },
-      { code: "Digit8", label: "8", w: 1, muted: true, cat: "normal" },
-      { code: "Digit9", label: "9", w: 1, muted: true, cat: "normal" },
-      { code: "Digit0", label: "0", w: 1, muted: true, cat: "normal" },
-      { code: "Minus", label: "-", w: 1, muted: true, cat: "normal" },
-      { code: "Equal", label: "=", w: 1, muted: true, cat: "normal" },
-      { code: "Backspace", label: "⌫", w: 1.85, muted: true, cat: "backspace" },
+      { code: "Escape", label: "esc", w: 1, muted: true, esc: true, cat: "escape" },
+      { code: "Digit1", label: "1", w: 1, muted: false, cat: "normal" },
+      { code: "Digit2", label: "2", w: 1, muted: false, cat: "normal" },
+      { code: "Digit3", label: "3", w: 1, muted: false, cat: "normal" },
+      { code: "Digit4", label: "4", w: 1, muted: false, cat: "normal" },
+      { code: "Digit5", label: "5", w: 1, muted: false, cat: "normal" },
+      { code: "Digit6", label: "6", w: 1, muted: false, cat: "normal" },
+      { code: "Digit7", label: "7", w: 1, muted: false, cat: "normal" },
+      { code: "Digit8", label: "8", w: 1, muted: false, cat: "normal" },
+      { code: "Digit9", label: "9", w: 1, muted: false, cat: "normal" },
+      { code: "Digit0", label: "0", w: 1, muted: false, cat: "normal" },
+      { code: "Minus", label: "-", w: 1, muted: false, cat: "normal" },
+      { code: "Equal", label: "=", w: 1, muted: false, cat: "normal" },
+      { code: "Backspace", label: "delete", w: 1.85, muted: true, cat: "backspace" },
     ],
     [
       { code: "Tab", label: "tab", w: 1.45, muted: true, cat: "tab" },
@@ -81,9 +81,9 @@
       { code: "KeyI", label: "i", w: 1, cat: "normal" },
       { code: "KeyO", label: "o", w: 1, cat: "normal" },
       { code: "KeyP", label: "p", w: 1, cat: "normal" },
-      { code: "BracketLeft", label: "[", w: 1, muted: true, cat: "normal" },
-      { code: "BracketRight", label: "]", w: 1, muted: true, cat: "normal" },
-      { code: "Backslash", label: "\\", w: 1.4, muted: true, cat: "normal" },
+      { code: "BracketLeft", label: "[", w: 1, muted: false, cat: "normal" },
+      { code: "BracketRight", label: "]", w: 1, muted: false, cat: "normal" },
+      { code: "Backslash", label: "\\", w: 1.4, muted: false, cat: "normal" },
     ],
     [
       { code: "CapsLock", label: "caps", w: 1.75, muted: true, cat: "modifier" },
@@ -96,12 +96,12 @@
       { code: "KeyJ", label: "j", w: 1, cat: "normal" },
       { code: "KeyK", label: "k", w: 1, cat: "normal" },
       { code: "KeyL", label: "l", w: 1, cat: "normal" },
-      { code: "Semicolon", label: ";", w: 1, muted: true, cat: "normal" },
-      { code: "Quote", label: "'", w: 1, muted: true, cat: "normal" },
-      { code: "Enter", label: "⏎", w: 2.1, muted: true, cat: "enter" },
+      { code: "Semicolon", label: ";", w: 1, muted: false, cat: "normal" },
+      { code: "Quote", label: "'", w: 1, muted: false, cat: "normal" },
+      { code: "Enter", label: "enter", w: 2.1, muted: true, cat: "enter" },
     ],
     [
-      { code: "ShiftLeft", label: "⇧", w: 2.25, muted: true, cat: "modifier" },
+      { code: "ShiftLeft", label: "shift", w: 2.25, muted: true, cat: "modifier" },
       { code: "KeyZ", label: "z", w: 1, cat: "normal" },
       { code: "KeyX", label: "x", w: 1, cat: "normal" },
       { code: "KeyC", label: "c", w: 1, cat: "normal" },
@@ -109,16 +109,16 @@
       { code: "KeyB", label: "b", w: 1, cat: "normal" },
       { code: "KeyN", label: "n", w: 1, cat: "normal" },
       { code: "KeyM", label: "m", w: 1, cat: "normal" },
-      { code: "Comma", label: ",", w: 1, muted: true, cat: "normal" },
-      { code: "Period", label: ".", w: 1, muted: true, cat: "normal" },
-      { code: "Slash", label: "/", w: 1, muted: true, cat: "normal" },
-      { code: "ShiftRight", label: "⇧", w: 2.6, muted: true, cat: "modifier" },
+      { code: "Comma", label: ",", w: 1, muted: false, cat: "normal" },
+      { code: "Period", label: ".", w: 1, muted: false, cat: "normal" },
+      { code: "Slash", label: "/", w: 1, muted: false, cat: "normal" },
+      { code: "ShiftRight", label: "shift", w: 2.6, muted: true, cat: "modifier" },
     ],
     [
       { code: "ControlLeft", label: "ctrl", w: 1.25, muted: true, cat: "modifier" },
       { code: "AltLeft", label: "opt", w: 1.25, muted: true, cat: "modifier" },
       { code: "MetaLeft", label: "cmd", w: 1.4, muted: true, cat: "modifier" },
-      { code: "Space", label: "space", w: 6.2, muted: true, cat: "space" },
+      { code: "Space", label: "space", w: 6.2, muted: true, space: true, cat: "space" },
       { code: "MetaRight", label: "cmd", w: 1.4, muted: true, cat: "modifier" },
       { code: "AltRight", label: "opt", w: 1.25, muted: true, cat: "modifier" },
       { code: "ControlRight", label: "ctrl", w: 1.25, muted: true, cat: "modifier" },
@@ -288,8 +288,10 @@
     testerCounter.textContent = "0 KEYSTROKES";
   });
 
-  // Build 60% Interactive Keyboard
+  // Build 60% Interactive Keyboard inside Matte Unibody Chassis
   const boardEl = document.getElementById("keyboard-board");
+  const chassisEl = document.createElement("div");
+  chassisEl.className = "kb-chassis";
   const codeToSpec = new Map();
 
   KEYBOARD_ROWS.forEach((row) => {
@@ -300,9 +302,24 @@
       codeToSpec.set(spec.code, spec);
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = `keycap${spec.muted ? " is-muted" : ""}`;
-      btn.textContent = spec.label;
+      btn.className = [
+        "keycap",
+        spec.muted ? "is-muted" : "",
+        spec.esc ? "is-esc" : "",
+        spec.space ? "is-space" : "",
+      ]
+        .filter(Boolean)
+        .join(" ");
       btn.style.flex = String(spec.w);
+      btn.setAttribute("aria-label", spec.label);
+
+      if (spec.space) {
+        const bar = document.createElement("span");
+        bar.className = "keycap-space-bar";
+        btn.appendChild(bar);
+      } else {
+        btn.textContent = spec.label;
+      }
 
       const pressDown = (e) => {
         e.preventDefault();
@@ -332,8 +349,10 @@
       rowEl.appendChild(btn);
     });
 
-    boardEl.appendChild(rowEl);
+    chassisEl.appendChild(rowEl);
   });
+
+  boardEl.appendChild(chassisEl);
 
   // Physical Keyboard Support across the page (skipping interactive form controls)
   window.addEventListener("keydown", (e) => {
