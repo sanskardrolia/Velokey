@@ -30,6 +30,11 @@
       variations: 5,
       specials: ["space", "enter", "backspace"],
     },
+    thocky: {
+      label: "Thocky (Lubed Black)",
+      variations: 4,
+      specials: ["space", "enter", "backspace", "tab", "modifier"],
+    },
     cream: {
       label: "NovelKeys Cream",
       variations: 5,
@@ -363,12 +368,35 @@
   // Changelog & Live Release Feed (/releases.json + GitHub Releases merge)
   const FALLBACK_RELEASES = [
     {
+      version: "0.2.1",
+      title: "Thocky Lubed Linear Pack & Menu Bar Polish",
+      date: "2026-12-20",
+      summary:
+        "Adds a new CC0 Thocky switch profile (lubed Gateron Black + Keychron K10 spacebar) and auto-dismisses the menu bar popover when opening app windows.",
+      downloadURL: "/downloads/VeloKeys-0.2.1.dmg",
+      releaseURL: "https://github.com/sanskardrolia/Velokey/releases/tag/v0.2.1",
+      changes: [
+        {
+          kind: "added",
+          text: "Thocky (Lubed Black) switch profile with deep Gateron Black keystrokes and Keychron K10 spacebar thud (96 total WAVs across 10 profiles)",
+        },
+        {
+          kind: "added",
+          text: "Inline Auto-Update status row and quick Check toggle directly inside the Menu Bar popover",
+        },
+        {
+          kind: "fixed",
+          text: "Menu Bar popover now closes cleanly and raises the target window when opening Updates & Changelog, Settings, or Key Test Studio",
+        },
+      ],
+    },
+    {
       version: "0.2.0",
       title: "Auto-Update, Changelog & 5 New Switch Packs",
       date: "2026-12-17",
       summary:
         "Adds native auto-update checks with one-click DMG installation, an in-app and web Changelog, and 5 new MIT-licensed clicky and soothing switch packs.",
-      downloadURL: "/downloads/VeloKeys-0.2.0.dmg",
+      downloadURL: "https://github.com/sanskardrolia/Velokey/releases/download/v0.2.0/VeloKeys-0.2.0.dmg",
       releaseURL: "https://github.com/sanskardrolia/Velokey/releases/tag/v0.2.0",
       changes: [
         {

@@ -8,7 +8,7 @@ This repository hosts the VeloKeys website, interactive browser Key Test Studio,
 
 ## Switch Profiles Included
 
-VeloKeys comes ready out of the box with **87 audio samples** across nine clicky and soothing switch profiles:
+VeloKeys comes ready out of the box with **96 audio samples** across ten clicky and soothing switch profiles:
 
 **Clicky**
 - **Cherry MX Blue** — Crisp, bright clicky snap
@@ -19,6 +19,7 @@ VeloKeys comes ready out of the box with **87 audio samples** across nine clicky
 - **Cherry MX Red** — Smooth, quiet linear stroke
 - **Cherry MX Brown** — Subtle, balanced tactile bump
 - **Gateron Ink Black (Thock)** — Deep, resonant mechanical thock
+- **Thocky (Lubed Black)** — Deep lubed Gateron Black linear with stabilized Keychron K10 spacebar thud
 - **NovelKeys Cream** — Soothing, creamy POM linear
 - **Durock Alpaca** — Muted, cushioned soothing linear
 - **Drop Holy Panda** — Warm, rounded poppy tactile
@@ -43,7 +44,7 @@ Each profile includes tailored variations for regular keys alongside dedicated s
 ## How to Install (macOS 13+)
 
 1. **Download & Copy**  
-   Download `VeloKeys-0.2.0.dmg` (available in `downloads/VeloKeys-0.2.0.dmg` or from the website) and drag **VeloKeys.app** into **Applications**.
+   Download `VeloKeys-0.2.1.dmg` (available in `downloads/VeloKeys-0.2.1.dmg` or from the website) and drag **VeloKeys.app** into **Applications**.
 2. **Allow First Launch**  
    Open **VeloKeys.app** from Applications. If macOS displays an unverified-developer alert on first launch, click **Done**, open **System Settings → Privacy & Security**, scroll to **Security**, and click **Open Anyway**.
 3. **Enable Input Monitoring**  
@@ -53,4 +54,4 @@ Each profile includes tailored variations for regular keys alongside dedicated s
 
 ## Sound Credits
 
-Bundled mechanical switch recordings are adapted from MIT-licensed community packs (`hainguyents13/mechvibes` and `tplai/kbsim`).
+Bundled mechanical switch recordings are adapted from MIT-licensed community packs (`hainguyents13/mechvibes`, `tplai/kbsim`) and CC0 Freesound recordings (`el_boss`, `Sadiquecat`).

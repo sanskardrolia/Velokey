@@ -1,8 +1,30 @@
 {
   "appName": "VeloKeys",
-  "latestVersion": "0.2.0",
+  "latestVersion": "0.2.1",
   "releasesURL": "https://github.com/sanskardrolia/Velokey/releases",
   "releases": [
+    {
+      "version": "0.2.1",
+      "title": "Thocky Lubed Linear Pack & Menu Bar Polish",
+      "date": "2026-12-20",
+      "summary": "Adds a new CC0 Thocky switch profile (lubed Gateron Black + Keychron K10 spacebar) and auto-dismisses the menu bar popover when opening app windows.",
+      "downloadURL": "https://github.com/sanskardrolia/Velokey/releases/download/v0.2.1/VeloKeys-0.2.1.dmg",
+      "releaseURL": "https://github.com/sanskardrolia/Velokey/releases/tag/v0.2.1",
+      "changes": [
+        {
+          "kind": "added",
+          "text": "Thocky (Lubed Black) switch profile with deep Gateron Black keystrokes and Keychron K10 spacebar thud (96 total WAVs across 10 profiles)"
+        },
+        {
+          "kind": "added",
+          "text": "Inline Auto-Update status row and quick Check toggle directly inside the Menu Bar popover"
+        },
+        {
+          "kind": "fixed",
+          "text": "Menu Bar popover now closes cleanly and raises the target window when opening Updates & Changelog, Settings, or Key Test Studio"
+        }
+      ]
+    },
     {
       "version": "0.2.0",
       "title": "Auto-Update, Changelog & 5 New Switch Packs",
