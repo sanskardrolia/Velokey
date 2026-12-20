@@ -45,7 +45,7 @@ Each profile includes tailored variations for regular keys alongside dedicated s
 ## How to Install (macOS 13+)
 
 1. **Download & Copy**  
-   Download `VeloKeys-0.2.5.dmg` (available in `downloads/VeloKeys-0.2.5.dmg` or from the website) and drag **VeloKeys.app** into **Applications**.
+   Download `VeloKeys-0.2.6.dmg` (available in `downloads/VeloKeys-0.2.6.dmg` or from the website) and drag **VeloKeys.app** into **Applications**.
 2. **Allow First Launch**  
    Open **VeloKeys.app** from Applications. If macOS displays an unverified-developer alert on first launch, click **Done**, open **System Settings → Privacy & Security**, scroll to **Security**, and click **Open Anyway**.
 3. **Enable Input Monitoring**  

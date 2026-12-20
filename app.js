@@ -610,12 +610,31 @@
   // Changelog & Live Release Feed (Concise Landing View: latest 3 releases with collapsible highlights)
   const FALLBACK_RELEASES = [
     {
+      version: "0.2.6",
+      title: "Typing Test Layout Fix in Key Test Studio",
+      date: "2026-12-20",
+      summary:
+        "Fixes an intrinsic vertical sizing collapse that left a blank screen below the toolbar when opening Typing Test (WPM) inside VeloKeys.app.",
+      downloadURL: "/downloads/VeloKeys-0.2.6.dmg",
+      releaseURL: "https://github.com/sanskardrolia/Velokey/releases/tag/v0.2.6",
+      changes: [
+        {
+          kind: "fixed",
+          text: "Fixed blank screen in Typing Test (WPM) caused by unconstrained vertical layout expansion inside Key Test Studio",
+        },
+        {
+          kind: "improved",
+          text: "Aligned Typing Test prompt deck flush with the matte unibody 60% keyboard chassis",
+        },
+      ],
+    },
+    {
       version: "0.2.5",
       title: "Immersive Typing Test Fix in App",
       date: "2026-12-20",
       summary:
         "Fixes keyboard focus and input capture inside Key Test Studio on macOS and adds an immersive Typing Test layout with progress track and live WPM readout.",
-      downloadURL: "/downloads/VeloKeys-0.2.5.dmg",
+      downloadURL: "https://github.com/sanskardrolia/Velokey/releases/download/v0.2.5/VeloKeys-0.2.5.dmg",
       releaseURL: "https://github.com/sanskardrolia/Velokey/releases/tag/v0.2.5",
       changes: [
         {
